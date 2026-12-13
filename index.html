@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunanima — Library Animasi Blender untuk Konten Cerita</title>
+<meta name="description" content="Library animasi Blender siap pakai: karakter 2D ekspresif di dunia 3D yang hidup, kamera sinematik yang mengikuti cerita, update seumur hidup.">
+<meta property="og:title" content="Lunanima — Library Animasi Blender">
+<meta property="og:description" content="Dibuat di Blender sungguhan, bukan video AI. Karakter ekspresif, dunia hidup, kamera sinematik.">
+<meta property="og:image" content="https://lunanima.my.id/media/og.jpg">
+<link rel="icon" href="media/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1230;--navy2:#141d45;--gold:#e8c46a;--cream:#f6ecd4;--muted:#a9b0d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--navy);color:var(--cream);line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff6 50%,transparent),
+radial-gradient(1.5px 1.5px at 40% 60%,#fff5 50%,transparent),radial-gradient(1px 1px at 88% 70%,#fff7 50%,transparent),
+radial-gradient(1px 1px at 25% 85%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 60% 35%,#fff4 50%,transparent),
+radial-gradient(ellipse at 80% -10%,#2a3a8a55,transparent 60%),var(--navy)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%}
+.brand span{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold)}
+.btn{display:inline-block;background:linear-gradient(135deg,#f3d88c,#d4a944);color:#1a1405;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:999px;box-shadow:0 6px 24px #e8c46a40;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.ghost{background:transparent;color:var(--cream);border:1px solid #ffffff40;box-shadow:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 70px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:800}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--muted);font-size:18px;margin:18px 0 28px;max-width:520px}
+.badge{display:inline-block;border:1px solid #e8c46a66;color:var(--gold);font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:6px solid #1f2a5c;box-shadow:0 20px 60px #000a,0 0 80px #e8c46a22}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:60px 0}
+h2{font-size:clamp(26px,3.5vw,36px);text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(180deg,#18224f,#111a3e);border:1px solid #ffffff14;border-radius:18px;padding:24px;opacity:0;transform:translateY(20px);transition:all .6s}
+.card.in{opacity:1;transform:none}
+.card .ic{font-size:28px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:6px;color:var(--gold)}
+.card p{color:var(--muted);font-size:15px}
+.showcase{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.showcase .phone{width:min(240px,42vw)}
+.pkg{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.list{list-style:none}
+.list li{padding:12px 0 12px 34px;border-bottom:1px solid #ffffff12;position:relative}
+.list li:before{content:"☾";position:absolute;left:4px;color:var(--gold);font-size:18px}
+.price{background:linear-gradient(160deg,#1d2860,#121a40);border:1px solid #e8c46a55;border-radius:22px;padding:30px;text-align:center;position:sticky;top:20px}
+.price .tag{color:var(--muted);font-size:14px}
+.price .amt{font-size:40px;font-weight:800;color:var(--gold);margin:8px 0}
+.price small{display:block;color:var(--muted);margin:12px 0 22px}
+.faq details{background:#111a3e;border:1px solid #ffffff14;border-radius:14px;padding:16px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;border-top:1px solid #ffffff12}
+.sticky-buy{display:none}
+@media(max-width:800px){
+ .hero,.pkg{grid-template-columns:1fr}.hero{text-align:center;padding-top:20px}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}
+ .grid{grid-template-columns:1fr}
+ .sticky-buy{display:block;position:fixed;left:16px;right:16px;bottom:14px;text-align:center;z-index:9}
+ footer{padding-bottom:100px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <a class="brand" href="#"><img src="media/logo.png" alt="Lunanima"><span>Lunanima</span></a>
+ <a class="btn sm buy" href="#">Beli Sekarang</a>
+</nav>
+
+<header class="hero">
+ <div>
+  <div class="badge">☾ Dibuat di Blender sungguhan, bukan video AI</div>
+  <h1>Bikin animasi cerita yang <em>bikin orang berhenti scroll.</em></h1>
+  <p class="lead">Library animasi Blender siap pakai: karakter 2D ekspresif di dunia 3D yang hidup, dengan kamera sinematik yang ikut alur cerita. Kualitasnya naik terus, setiap hari.</p>
+  <div class="cta-row">
+   <a class="btn buy" href="#">Beli Sekarang</a>
+   <a class="btn ghost" href="#contoh">Lihat contoh</a>
+  </div>
+ </div>
+ <div class="phone"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+</header>
+
+<section>
+ <h2>Kenapa Lunanima beda?</h2>
+ <p class="sub">Bukan sekadar template. Ini mesin konten yang terus diasah.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">🎥</div><h3>Kamera ikut cerita</h3><p>Drone, ikut dari belakang, sudut pandang tokoh. Kamera bergerak ke apa yang sedang diceritakan, bukan diam di depan.</p></div>
+  <div class="card"><div class="ic">🌆</div><h3>Dunia yang hidup</h3><p>Kota, gang, rumah, kendaraan, orang lalu-lalang. Detail di setiap sudut, tanpa latar kosong.</p></div>
+  <div class="card"><div class="ic">🎭</div><h3>Karakter ekspresif</h3><p>Ekspresi kaget, panik, jijik, santai, sinkron dengan narasi. Konsisten dari shot ke shot.</p></div>
+  <div class="card"><div class="ic">🎨</div><h3>Warna sinematik</h3><p>Color grade kaya tapi natural, cahaya dan bayangan nyata dari render Blender.</p></div>
+  <div class="card"><div class="ic">📈</div><h3>Dibentuk dari data</h3><p>Hook, sampul, dan alur diasah dari insight video yang benar-benar FYP, bukan tebak-tebakan.</p></div>
+  <div class="card"><div class="ic">♾️</div><h3>Update seumur hidup</h3><p>Kualitas naik bertahap setiap hari. Laporkan bug atau ide, masuk ke versi berikutnya.</p></div>
+ </div>
+</section>
+
+<section id="contoh">
+ <h2>Contoh hasilnya</h2>
+ <p class="sub">Potongan dari seri zombie Lunanima, 100% dirender di Blender.</p>
+ <div class="showcase">
+  <div class="phone"><video src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline preload="none" controls></video></div>
+  <div class="phone"><video src="media/clip2.mp4" poster="media/clip2.jpg" muted loop playsinline preload="none" controls></video></div>
+ </div>
+</section>
+
+<section>
+ <h2>Isi paket</h2>
+ <p class="sub">Semua yang kamu butuhkan untuk mulai bikin video.</p>
+ <div class="pkg">
+  <ul class="list">
+   <li>Library karakter 2D ekspresif (berbagai gaya rambut, pakaian, era)</li>
+   <li>Set dunia 3D siap pakai: kota, kampung, interior, jalan, alam</li>
+   <li>Props detail dan kendaraan</li>
+   <li>Sistem kamera sinematik dan color grade</li>
+   <li>Template sampul clickbait dan kartu "part berikutnya"</li>
+   <li>Watermark bisa diganti logo dan nama channel kamu</li>
+   <li>Panduan lengkap langkah demi langkah</li>
+   <li>Update seumur hidup</li>
+  </ul>
+  <div class="price">
+   <div class="tag">Harga perkenalan</div>
+   <div class="amt" id="harga">Segera</div>
+   <a class="btn buy" href="#" style="width:100%">Beli Sekarang</a>
+   <small>Pembayaran aman lewat Lynk.id</small>
+  </div>
+ </div>
+</section>
+
+<section class="faq">
+ <h2>Pertanyaan umum</h2>
+ <p class="sub"></p>
+ <details><summary>Perlu software berbayar?</summary><p>Tidak. Lunanima berjalan di Blender, yang gratis dan open-source.</p></details>
+ <details><summary>Ini video AI?</summary><p>Bukan. Setiap karakter, dunia, dan gerakan kamera dibangun dan dirender di Blender sungguhan.</p></details>
+ <details><summary>Bisa dipakai untuk channel saya sendiri?</summary><p>Bisa. Watermark bisa diganti dengan logo dan nama channel kamu.</p></details>
+ <details><summary>Bagaimana dengan update?</summary><p>Pembeli dapat update seumur hidup. Setiap versi baru membawa perbaikan dan aset baru.</p></details>
+</section>
+</div>
+
+<footer>© 2026 Lunanima.id · Seluruh hak cipta dilindungi</footer>
+<a class="btn buy sticky-buy" href="#">Beli Sekarang</a>
+
+<script>
+// GANTI dua baris ini saja kalau link Lynk.id dan harga sudah siap
+const LINK_BELI = "#";          // contoh: "https://lynk.id/lunanima/xxxx"
+const HARGA = "Segera";         // contoh: "Rp 149.000"
+
+document.getElementById('harga').textContent = HARGA;
+document.querySelectorAll('.buy').forEach(a=>{
+  if(LINK_BELI !== "#"){a.href=LINK_BELI;a.target="_blank";a.rel="noopener";}
+  else a.addEventListener('click',e=>{e.preventDefault();alert('Pembelian segera dibuka. Pantau Instagram @lunanima.id ya!');});
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%3*0.1)+'s';io.observe(c)});
+</script>
+</body>
+</html>
