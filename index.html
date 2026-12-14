@@ -533,9 +533,10 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .tbox .caret{display:inline-block;width:2px;height:15px;background:var(--gold);vertical-align:-2px;margin-left:1px;animation:cblink 1s steps(1) infinite}
 @keyframes cblink{50%{opacity:0}}
 .chk{list-style:none;margin:10px 0 2px;display:grid;gap:5px}
-.chk li{font-size:12.5px;opacity:0;transform:translateY(4px);transition:.35s var(--ease)}
+.chk li{font-size:12.5px;opacity:0;transform:translateY(4px);max-height:0;overflow:hidden;transition:.35s var(--ease)}
 .chk li:before{content:"✓ ";color:#4ade80;font-weight:800}
-.chk li.on{opacity:1;transform:none}
+.chk li.on{opacity:1;transform:none;max-height:40px}
+.chk{gap:0}.chk li.on{margin-top:5px}
 
 /* cocok: satu kotak ringkas */
 .fitbox{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:34px auto 0;max-width:1000px;background:linear-gradient(160deg,#1a2358cc,#0f1538cc);border:1px solid #e8c46a33;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px #0006}
@@ -567,6 +568,13 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .kr[open] .kc{transform:rotate(-135deg)}
 .kr p{padding:0 18px 15px 62px;color:var(--muted);font-size:14px;line-height:1.5;margin:0}
 @media(max-width:720px){.kr summary{padding:12px 14px}.kr b{font-size:13.5px}.kr p{padding:0 14px 13px 58px;font-size:12.5px}.klist{margin-top:22px}}
+
+.msg .who{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em;margin-bottom:5px;opacity:.75}
+.msg.u .who{justify-content:flex-end;color:#3a2a05}
+.msg.c .who{color:var(--cream)}
+.msg.c .who i{font-style:normal;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;background:#d97757;color:#fff}
+.msg.c .who~.who{display:none}
+@media(max-width:720px){.tbox{font-size:12.5px;letter-spacing:-.01em}}
 </style>
 </head>
 <body>
@@ -734,11 +742,11 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  <div class="demo" id="demo">
   <div class="win"><div class="bar0"><i></i><i></i><i></i><b>Claude + Lunanima</b></div>
    <div class="feed">
-    <div class="msg u" data-s="0">Aku punya ide video nih 💡</div>
-    <div class="msg c" data-s="1"><span class="lbl">1 · KETIK IDENYA</span><div class="tbox"><span class="typed"></span><i class="caret"></i></div><ul class="chk"><li>Naskah dengan pembuka 3 detik yang bikin penasaran</li><li>Suara narasi + subtitle per kata</li><li>Dunia, karakter & kamera dipilih otomatis</li><li>Jadi video MP4 HD, siap upload</li></ul></div>
-    <div class="msg c" data-s="2"><span class="lbl">2 · MERAKIT DUNIA & KARAKTER</span><div class="thumbs"><video data-src="media/t6.mp4" poster="media/t6.jpg" muted loop playsinline preload="none"></video><video data-src="media/t4.mp4" poster="media/t4.jpg" muted loop playsinline preload="none"></video><video data-src="media/t13.mp4" poster="media/t13.jpg" muted loop playsinline preload="none"></video><video data-src="media/t9.mp4" poster="media/t9.jpg" muted loop playsinline preload="none"></video></div></div>
-    <div class="msg c" data-s="3"><span class="lbl">3 · CEK OTOMATIS</span><div class="qa"><div>Nggak ada yang tembus-tembusan</div><div>Nggak ada benda melayang</div><div>Nggak ada layar hitam</div></div></div>
-    <div class="msg c" data-s="4"><span class="lbl">4 · BIKIN VIDEO</span>Membuat video HD...<div class="prog"><i></i></div></div>
+    <div class="msg u" data-s="0"><span class="who">Kamu</span>Aku punya ide video nih 💡</div>
+    <div class="msg c" data-s="1"><span class="who"><i>✳</i>Claude</span><span class="lbl">1 · KETIK IDENYA</span><div class="tbox"><span class="typed"></span><i class="caret"></i></div><ul class="chk"><li>Naskah dengan pembuka 3 detik yang bikin penasaran</li><li>Suara narasi + subtitle per kata</li><li>Dunia, karakter & kamera dipilih otomatis</li><li>Jadi video MP4 HD, siap upload</li></ul></div>
+    <div class="msg c" data-s="2"><span class="who"><i>✳</i>Claude</span><span class="lbl">2 · MERAKIT DUNIA & KARAKTER</span><div class="thumbs"><video data-src="media/t6.mp4" poster="media/t6.jpg" muted loop playsinline preload="none"></video><video data-src="media/t4.mp4" poster="media/t4.jpg" muted loop playsinline preload="none"></video><video data-src="media/t13.mp4" poster="media/t13.jpg" muted loop playsinline preload="none"></video><video data-src="media/t9.mp4" poster="media/t9.jpg" muted loop playsinline preload="none"></video></div></div>
+    <div class="msg c" data-s="3"><span class="who"><i>✳</i>Claude</span><span class="lbl">3 · CEK OTOMATIS</span><div class="qa"><div>Nggak ada yang tembus-tembusan</div><div>Nggak ada benda melayang</div><div>Nggak ada layar hitam</div></div></div>
+    <div class="msg c" data-s="4"><span class="who"><i>✳</i>Claude</span><span class="lbl">4 · BIKIN VIDEO</span>Membuat video HD...<div class="prog"><i></i></div></div>
    </div></div>
   <div><div class="phone" id="demophone"><div class="wait">🌙<br>Video kamu<br>muncul di sini</div><video data-src="media/d_final.mp4" poster="media/d_final.jpg" muted playsinline preload="none" loop></video></div><div class="stage" id="demostage">Menunggu ide...</div></div>
  </div>
