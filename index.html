@@ -45,6 +45,9 @@ section{padding:90px 0}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:60px 0 50px}
 .lead{color:var(--muted);font-size:19px;margin:20px 0 30px;max-width:540px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:#c9cfe8}
+.trust span{white-space:nowrap}
+.trust span:first-letter{color:#7fd6a4;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .chip{font-size:13px;color:var(--cream);background:#ffffff0a;border:1px solid var(--line);padding:7px 13px;border-radius:999px}
 .chip b{color:var(--gold)}
@@ -109,7 +112,14 @@ section{padding:90px 0}
 .rv.in .fit .c{opacity:1;transform:none}
 .rv.in .fit .c:hover{transform:translateY(-6px)}
 /* viral */
-.viral{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;max-width:900px;margin:44px auto 0;background:linear-gradient(160deg,#18225a,#0f1739);border:1px solid #e8c46a44;border-radius:28px;padding:24px;box-shadow:0 30px 80px #0008}
+.win2{position:relative;border-radius:16px;overflow:hidden;border:1px solid #ffffff22;background:#0d0f14;box-shadow:0 16px 40px #0009}
+.win2 .wbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#1a1d26;font-size:11px;color:#9aa0b4}
+.win2 .wbar i{width:8px;height:8px;border-radius:50%;background:#ffffff26}
+.win2 .wbar span{margin-left:6px}
+.win2 img{display:block;width:100%}
+.win2.tall .vbadge{top:40px}
+.viral .win2:not(.tall){margin-top:4px;max-width:440px}
+.viral{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;max-width:900px;margin:44px auto 0;background:linear-gradient(160deg,#18225a,#0f1739);border:1px solid #e8c46a44;border-radius:28px;padding:24px;box-shadow:0 30px 80px #0008}
 .vcover{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/16;border:4px solid #1c2658}
 .vcover img{width:100%;height:100%;object-fit:cover;display:block}
 .vbadge{position:absolute;left:10px;top:10px;background:#0a1030cc;backdrop-filter:blur(6px);border:1px solid #e8c46a66;color:var(--gold);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
@@ -125,7 +135,7 @@ section{padding:90px 0}
 .rv.in .spark path{stroke-dashoffset:0}
 .sparkl{font-size:13px;color:var(--muted);margin-top:6px}
 .sparkl b{color:var(--gold)}
-@media(max-width:900px){.viral{grid-template-columns:1fr;text-align:center}.vcover{width:200px;margin:0 auto}.mini{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.viral{grid-template-columns:1fr;text-align:center}.win2.tall{width:260px;margin:0 auto}.mini{grid-template-columns:repeat(2,1fr)}}
 /* galeri */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
 .gv{transition:transform .6s var(--ease)}
@@ -251,23 +261,27 @@ section{padding:90px 0}
 .closing p{color:#c8cdea;font-size:18px;max-width:560px;margin:16px auto 30px}
 .closing .cta-col{display:flex;flex-direction:column;gap:12px;align-items:center}
 .closing .btn{min-width:min(360px,100%)}
-footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 64px}
+footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .fbrand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
 .fbrand img{width:26px;height:26px;border-radius:50%}
 .fbrand span{font-family:"Great Vibes",cursive;font-size:24px;color:var(--gold)}
 .fcopy{letter-spacing:.06em;color:#a3abcf}
 .fnote{margin-top:8px;font-size:11px;color:#5f6890;letter-spacing:.02em}
-.sticky-buy{display:none}
+.sbar{position:fixed;left:50%;bottom:16px;z-index:30;width:min(640px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:20px;background:#121a44e6;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #e8c46a44;box-shadow:0 18px 50px #000a;transform:translate(-50%,140%);transition:transform .6s var(--ease)}
+.sbar.show{transform:translate(-50%,0)}
+.sbt{display:flex;align-items:center;gap:10px;font-size:15px;min-width:0}
+.sbt img{width:30px;height:30px;border-radius:50%}
+.sbt s{color:var(--muted);font-size:13px}
+.sbt .sticky-price{color:var(--gold);font-weight:800}
+.sbar .btn{padding:11px 26px;font-size:15px}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:900px){
- .hero,.pkg{grid-template-columns:1fr}.hero{text-align:center;padding-top:30px}.lead{margin-left:auto;margin-right:auto}.cta-row,.chips{justify-content:center}
+ .hero,.pkg{grid-template-columns:1fr}.hero{text-align:center;padding-top:30px}.lead{margin-left:auto;margin-right:auto}.cta-row,.chips,.trust{justify-content:center}
  .feat{grid-template-columns:repeat(2,1fr)}.proof{grid-template-columns:1fr}.steps,.weap,.limit,.fit{grid-template-columns:1fr}
  .price{position:static}
  section{padding:64px 0}
- .sticky-buy{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:30;transform:translateY(120%);transition:transform .5s var(--ease)}
- .sticky-buy.show{transform:none}
  footer{padding-bottom:110px}
  .row span{flex-basis:112px}
 }
@@ -291,11 +305,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 64px}
    <a class="btn buy" href="#harga">Ambil Lunanima</a>
    <a class="btn ghost" href="#contoh">▶ Tonton contohnya</a>
   </div>
-  <div class="chips">
-   <span class="chip">🎬 <b>Bukan</b> video AI</span>
-   <span class="chip">✍️ <b>Tanpa</b> skill animasi</span>
-   <span class="chip">♾️ Sekali beli, <b>akses seumur hidup</b></span>
-  </div>
+  <div class="trust"><span>✓ Bayar pakai QRIS</span><span>✓ Langsung bisa diunduh</span><span>✓ Akses & update seumur hidup</span><span>✓ Bukan video AI</span></div>
  </div>
  <div class="phone"><div class="glow"></div><video src="media/reel.mp4" poster="media/reel.jpg" autoplay muted loop playsinline preload="auto"></video></div>
 </header>
@@ -320,7 +330,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 64px}
  <div class="center"><span class="eyebrow">Hasil nyata</span><h2>Ditonton <em>lebih dari 1 juta kali</em> dalam 30 hari.</h2>
  <p class="sub">Semua dari video yang dibuat dengan sistem yang sama persis dengan yang kamu beli.</p></div>
  <div class="viral">
-  <div class="vcover"><img src="media/viral_cover.jpg" alt="Video Otakmu kira kamu keracunan"><span class="vbadge">🔥 Video paling viral</span></div>
+  <div class="win2 tall"><div class="wbar"><i></i><i></i><i></i><span>Instagram Insights · video</span></div><img src="media/insights_reel.jpg" alt="Insights video 569.433 tayangan"><span class="vbadge">🔥 Video paling viral</span></div>
   <div class="vstats">
    <div class="big"><div class="n" data-count="569433">0</div><div class="l">tayangan dari <b>satu video</b></div></div>
    <div class="mini">
@@ -329,11 +339,10 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 64px}
     <div><span class="n" data-count="2600" data-plus="1">0</span><small>🔖 disimpan</small></div>
     <div><span class="n" data-count="37" data-suffix=" dtk">0</span><small>⏱️ rata-rata ditonton</small></div>
    </div>
-   <svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#e8c46a" stop-opacity=".3"/><stop offset="1" stop-color="#f6dd92"/></linearGradient></defs><path d="M0 66 L30 65 L45 60 L60 65 L120 66 L170 65 L200 63 L215 52 L228 64 L262 62 L280 60 L288 4 L300 14" fill="none" stroke="url(#sg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <div class="sparkl">Tayangan 30 hari terakhir: <b>1.004.211</b></div>
+   <div class="win2"><div class="wbar"><i></i><i></i><i></i><span>Instagram Insights · 30 hari</span></div><img src="media/insights_30hari.jpg" alt="Tayangan 30 hari 1.004.211"></div>
   </div>
  </div>
- <p class="src">Sumber: Instagram Insights akun Lunanima, Desember 2026.</p>
+ <p class="src">Tangkapan layar asli Instagram Insights akun Lunanima, Desember 2026. Data pengikut disamarkan.</p>
 </section>
 
 <section class="rv">
@@ -484,7 +493,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 64px}
  <div class="fcopy">© 2026 Lunanima.id</div>
  <div class="fnote">Lunanima tidak berafiliasi dengan Anthropic. Claude adalah merek Anthropic.</div>
 </footer>
-<a class="btn buy sticky-buy" href="#">Ambil Lunanima · <span class="sticky-price"></span></a>
+<div class="sbar" id="sbar"><div class="sbt"><img src="media/logo.png" alt=""><span><b>Lunanima</b> · <s class="sbc"></s> <span class="sticky-price"></span></span></div><a class="btn buy sm" href="#">Ambil</a></div>
 
 <script>
 /* ===== UBAH DI SINI SAJA ===== */
@@ -503,6 +512,7 @@ document.getElementById('kuota').textContent=KUOTA;
 document.getElementById('sisa').textContent=sisa+" slot";
 document.getElementById('closing-price').textContent="Sekali bayar "+rp(HARGA)+", khusus "+KUOTA+" pembeli pertama.";
 document.querySelectorAll('.sticky-price').forEach(e=>e.textContent=rp(HARGA));
+document.querySelectorAll('.sbc').forEach(e=>e.textContent=rp(HARGA_CORET));
 document.querySelectorAll('.buy').forEach(a=>{
   if(a.getAttribute('href')==='#harga' && a.closest('nav,header')) return;
   if(LINK_BELI!=="#"){a.href=LINK_BELI;a.target="_blank";a.rel="noopener";}
@@ -549,7 +559,7 @@ const run=()=>{reset();let t=300;
  T(()=>{if(running)run()},t);};
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!running){running=true;run()}else if(!e.isIntersecting&&running){running=false;reset()}},{threshold:.35}).observe(d);})();
 /* tombol beli melayang di HP setelah lewat hero */
-const sb=document.querySelector('.sticky-buy'),hero=document.querySelector('.hero'),cl=document.querySelector('.closing');
+const sb=document.getElementById('sbar'),hero=document.querySelector('.hero'),cl=document.querySelector('.closing');
 let heroGone=false,closeVis=false;const upd=()=>sb.classList.toggle('show',heroGone&&!closeVis);
 new IntersectionObserver(([e])=>{heroGone=!e.isIntersecting;upd()}).observe(hero);
 new IntersectionObserver(([e])=>{closeVis=e.isIntersecting;upd()}).observe(cl);
