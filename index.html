@@ -67,6 +67,34 @@ section{padding:90px 0}
 .turn{display:inline-block;margin-top:6px;font-size:clamp(22px,3vw,30px);font-weight:800}
 .turn em{font-style:normal;background:linear-gradient(135deg,#fbe7a8,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .pain .after{color:var(--muted);font-size:17px;max-width:620px;margin:12px auto 0}
+/* demo cara kerja */
+.demo{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;max-width:980px;margin:44px auto 0}
+.win{background:#0c1336;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #0009;min-height:430px}
+.win .bar0{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0f1740}
+.win .bar0 i{width:10px;height:10px;border-radius:50%;background:#ffffff22}
+.win .bar0 b{margin-left:8px;font-size:12px;color:var(--muted);font-weight:500}
+.feed{padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.msg.show{opacity:1;transform:none}
+.msg.u{align-self:flex-end;background:linear-gradient(135deg,#f6dd92,var(--gold2));color:#1a1405;border-bottom-right-radius:4px;font-weight:600}
+.msg.c{align-self:flex-start;background:#18215a;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .lbl{display:block;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.shots{display:flex;flex-wrap:wrap;gap:6px}
+.shots span{font-size:11px;background:#ffffff10;border:1px solid var(--line);padding:3px 8px;border-radius:8px;opacity:0;transition:opacity .3s}
+.shots span.on{opacity:1}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.thumbs img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;opacity:0;transform:scale(.85);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.thumbs img.on{opacity:1;transform:none}
+.prog{height:6px;border-radius:9px;background:#ffffff12;overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f3d88c,var(--gold2));transition:width 2.2s linear}
+.qa div{opacity:0;transition:opacity .35s}
+.qa div.on{opacity:1}
+.qa div:before{content:"✓ ";color:#7fd6a4;font-weight:800}
+.demo .phone{width:min(260px,70vw);justify-self:center}
+.demo .phone .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:20px;background:#070b22;transition:opacity .6s}
+.demo .phone.done .wait{opacity:0}
+.demo .stage{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+@media(max-width:900px){.demo{grid-template-columns:1fr}.win{min-height:0}}
 /* cocok */
 .fit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 .fit .c{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 26px;transition:transform .5s var(--ease),border-color .5s,box-shadow .5s}
@@ -319,8 +347,20 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:50px 0 60px}
 </section>
 
 <section class="rv">
- <div class="center"><span class="eyebrow">Semudah chatting</span><h2>Cuma <em>tiga langkah.</em></h2></div>
- <div class="steps">
+ <div class="center"><span class="eyebrow">Semudah chatting</span><h2>Lihat sendiri <em>cara kerjanya.</em></h2>
+ <p class="sub">Dari satu ide sampai video jadi. Ini alurnya, tanpa ribet.</p></div>
+ <div class="demo" id="demo">
+  <div class="win"><div class="bar0"><i></i><i></i><i></i><b>Claude + Lunanima</b></div>
+   <div class="feed">
+    <div class="msg u" data-s="0">Bikin video: zombie yang masih ingat kebiasaannya 🧟</div>
+    <div class="msg c" data-s="1"><span class="lbl">1 · NASKAH & RENCANA SHOT</span><div class="shots"><span>Hook 3 detik</span><span>Lorong gelap</span><span>Pintu diketuk</span><span>Close-up wajah</span><span>Kota terbakar</span><span>Kucing Miso</span><span>Twist</span><span>Part berikutnya</span></div></div>
+    <div class="msg c" data-s="2"><span class="lbl">2 · MERAKIT DUNIA & KARAKTER</span><div class="thumbs"><img src="media/c1.jpg" alt=""><img src="media/c6.jpg" alt=""><img src="media/c2.jpg" alt=""><img src="media/c7.jpg" alt=""></div></div>
+    <div class="msg c" data-s="3"><span class="lbl">3 · CEK OTOMATIS</span><div class="qa"><div>Nggak ada yang tembus-tembusan</div><div>Nggak ada benda melayang</div><div>Nggak ada frame hitam</div></div></div>
+    <div class="msg c" data-s="4"><span class="lbl">4 · RENDER</span>Merender video 9:16 HD...<div class="prog"><i></i></div></div>
+   </div></div>
+  <div><div class="phone" id="demophone"><div class="wait">🌙<br>Video kamu<br>muncul di sini</div><video src="media/c6.mp4" poster="media/c6.jpg" muted playsinline preload="none" loop></video></div><div class="stage" id="demostage">Menunggu ide...</div></div>
+ </div>
+ <div class="steps" style="margin-top:56px">
   <div class="step"><h3>Buka Claude</h3><p>Unggah file Lunanima, tempel Prompt Mulai. Cukup sekali.</p></div>
   <div class="step"><h3>Kirim naskah + suara</h3><p>Atau minta Claude bikinin ide dan naskahnya sekalian.</p></div>
   <div class="step"><h3>Video jadi</h3><p>File MP4 9:16 siap untuk TikTok, Reels, dan Shorts.</p></div>
@@ -427,6 +467,19 @@ document.querySelectorAll('#faq .q').forEach(q=>q.querySelector('button').addEve
   document.querySelectorAll('#faq .q.open').forEach(o=>{o.classList.remove('open');o.querySelector('button').setAttribute('aria-expanded','false')});
   if(!open){q.classList.add('open');q.querySelector('button').setAttribute('aria-expanded','true')}
 }));
+/* demo cara kerja: diputar saat terlihat, berulang */
+(()=>{const d=document.getElementById('demo'),ph=document.getElementById('demophone'),st=document.getElementById('demostage'),v=ph.querySelector('video');
+const M=[...d.querySelectorAll('.msg')];let running=false,timers=[];const T=(f,ms)=>timers.push(setTimeout(f,ms));
+const reset=()=>{timers.forEach(clearTimeout);timers=[];M.forEach(m=>m.classList.remove('show'));d.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));d.querySelector('.prog i').style.width='0';ph.classList.remove('done');v.pause();v.currentTime=0;st.textContent='Menunggu ide...'};
+const run=()=>{reset();let t=300;
+ T(()=>{M[0].classList.add('show');st.textContent='Ide masuk'},t);t+=900;
+ T(()=>{M[1].classList.add('show');st.textContent='Menyusun naskah & shot'},t);M[1].querySelectorAll('span:not(.lbl)').forEach((e,i)=>T(()=>e.classList.add('on'),t+300+i*160));t+=2000;
+ T(()=>{M[2].classList.add('show');st.textContent='Merakit dunia'},t);M[2].querySelectorAll('img').forEach((e,i)=>T(()=>e.classList.add('on'),t+300+i*280));t+=2000;
+ T(()=>{M[3].classList.add('show');st.textContent='Cek otomatis'},t);M[3].querySelectorAll('.qa div').forEach((e,i)=>T(()=>e.classList.add('on'),t+300+i*380));t+=1800;
+ T(()=>{M[4].classList.add('show');st.textContent='Render';d.querySelector('.prog i').style.width='100%'},t);t+=2600;
+ T(()=>{ph.classList.add('done');v.play().catch(()=>{});st.textContent='✨ Video jadi, tinggal upload'},t);t+=8000;
+ T(()=>{if(running)run()},t);};
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!running){running=true;run()}else if(!e.isIntersecting&&running){running=false;reset()}},{threshold:.35}).observe(d);})();
 /* tombol beli melayang di HP setelah lewat hero */
 const sb=document.querySelector('.sticky-buy'),hero=document.querySelector('.hero'),cl=document.querySelector('.closing');
 let heroGone=false,closeVis=false;const upd=()=>sb.classList.toggle('show',heroGone&&!closeVis);
