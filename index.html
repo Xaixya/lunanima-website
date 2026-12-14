@@ -260,7 +260,7 @@ section{padding:90px 0}
 .flow .ok{background:#e8c46a26;border-color:#e8c46a88;color:var(--gold);font-weight:700}
 .rv .flow span{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .rv.in .flow span{opacity:1;transform:none}
-.qa-card{grid-column:1/-1;display:grid!important;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+.qa-card{grid-column:1/-1;display:grid!important;grid-template-columns:220px 1fr;gap:26px;align-items:center}
 .qa-vis{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid #ffffff22}
 .qa-vis img{width:100%;height:100%;object-fit:cover;display:block}
 .qa-vis .scan{position:absolute;left:0;right:0;height:38%;top:-40%;background:linear-gradient(180deg,transparent,#7fd6a433 70%,#7fd6a4);border-bottom:2px solid #7fd6a4;box-shadow:0 6px 20px #7fd6a466}
@@ -268,14 +268,14 @@ section{padding:90px 0}
 @keyframes scan{0%{top:-40%}70%{top:100%}100%{top:100%}}
 .qa-ok{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) scale(.8);opacity:0;background:#0d2a1ccc;border:1px solid #7fd6a4;color:#7fd6a4;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap;transition:all .5s var(--ease) 2.6s}
 .rv.in .qa-ok{opacity:1;transform:translateX(-50%) scale(1)}
-.qa-card .ic{margin-bottom:12px}
+.qa-card .ic{display:none}
 .qa-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
 .qa-list li{font-size:14px;padding:8px 12px 8px 32px;border-radius:12px;background:#e0707a14;border:1px solid #e0707a40;color:#f0b8bd;position:relative;transition:all .5s var(--ease)}
 .qa-list li:before{content:"✕";position:absolute;left:12px;font-weight:800}
 .qa-list li.ok{background:#7fd6a414;border-color:#7fd6a455;color:#cfeedd;text-decoration:line-through;text-decoration-color:#7fd6a488}
 .qa-list li.ok:before{content:"✓";color:#7fd6a4}
 .qa-note{color:var(--cream)!important;font-weight:600}
-@media(max-width:900px){.qa-card{grid-template-columns:1fr}.qa-vis{width:150px;margin:0 auto}.qa-list{grid-template-columns:1fr}}
+@media(max-width:900px){.qa-card{grid-template-columns:1fr}.qa-list{grid-template-columns:1fr}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative}
@@ -418,6 +418,14 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .phint{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
 @media(max-width:820px){.play{grid-template-columns:1fr;justify-items:center;gap:22px}.pscreen{width:min(78vw,300px)}.pctrl{width:100%;max-width:420px}.pgrp{text-align:center}.pbtns{justify-content:center}.phint{text-align:center}}
 @media(prefers-reduced-motion:reduce){.pscreen img{animation:none}}
+.qa-flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.qa-flow .qf{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:14px 10px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff1a;opacity:.45;transition:all .5s var(--ease)}
+.qa-flow .qf span{font-size:24px}.qa-flow .qf b{font-size:14px;color:var(--cream)}.qa-flow .qf small{font-size:11px;color:var(--muted)}
+.qa-flow .qf.lit{opacity:1;border-color:#e8c46a66;box-shadow:0 8px 24px #0005}
+.qa-flow .qf.ok.lit{border-color:#7fd6a4;background:#7fd6a414}
+.qa-flow i{display:block;width:2px;height:16px;margin:0 auto;background:linear-gradient(#e8c46a88,#e8c46a22)}
+.qa-h{display:block;margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:900px){.qa-flow{flex-direction:row;align-items:center}.qa-flow .qf{flex:1;padding:10px 6px}.qa-flow .qf b{font-size:12px}.qa-flow i{width:12px;height:2px;flex:none}}
 </style>
 </head>
 <body>
@@ -577,9 +585,9 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
   <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div><div><h3>Sampul, judul & hashtag otomatis</h3><p>Sampul yang bikin penasaran langsung jadi gambar pembuka video, plus judul pendek dan hashtag yang lagi ramai. Tinggal upload ke TikTok, Reels, atau Shorts.</p></div></div>
   <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></div><div><h3>Semua bahan sudah jadi</h3><p>Dunia, karakter, barang, kamera, warna. Claude tinggal menyusun, jadi limit kamu awet.</p></div></div>
   <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l3-4h4l-3 4M10 7l3-4h4l-3 4"/></svg></div><div><h3>Blender asli, bukan AI</h3><p>Nggak ada wajah meleleh atau tokoh yang berubah tiap adegan. Konsisten, bisa dipakai jadi seri.</p></div></div>
-  <div class="w lux qa-card"><div class="qa-vis"><img src="media/g7.jpg" alt=""><span class="scan"></span><span class="qa-ok">✓ Lolos cek</span></div><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/></svg></div><h3>Ada "editor" yang ngecek tiap adegan</h3><p>Sebelum jadi video, setiap adegan diperiksa otomatis. Kalau ada yang salah, sudut kameranya dibetulkan sendiri.</p>
+  <div class="w lux qa-card"><div class="qa-flow"><div class="qf"><span>🎬</span><b>Adegan dibuat</b></div><i></i><div class="qf"><span>🔍</span><b>Dicek otomatis</b><small>setiap adegan</small></div><i></i><div class="qf ok"><span>✅</span><b>Aman, jadi video</b></div></div><div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/></svg></div><h3>Kayak punya editor pribadi</h3><p>Sebelum videomu jadi, sistem otomatis ngecek setiap adegan. Kesalahan yang biasa bikin animasi kelihatan murahan langsung ketahuan dan <b>dibetulin sendiri</b>. Kamu nggak perlu ngecek satu-satu.</p><span class="qa-h">Yang dicek:</span>
    <ul class="qa-list"><li>Tangan nembus meja</li><li>Barang melayang</li><li>Layar hitam tiba-tiba</li><li>Tokoh kepotong di pinggir layar</li></ul>
-   <p class="qa-note">Nggak ada lagi momen aneh yang bikin penonton langsung swipe.</p></div></div>
+   <p class="qa-note">Hasilnya rapi, penonton nggak kabur karena ada yang aneh.</p></div></div>
  </div>
 </section>
 
@@ -736,7 +744,7 @@ const upd=()=>{const i=Math.round(g.scrollLeft/step());[...dots.children].forEac
 g.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();})();
 /* kartu cek: ✕ berubah jadi ✓ satu per satu */
 (()=>{const c=document.querySelector('.qa-card');if(!c)return;new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();
- c.querySelectorAll('.qa-list li').forEach((li,i)=>setTimeout(()=>li.classList.add('ok'),900+i*550));},{threshold:.4}).observe(c);})();
+ const q=c.querySelectorAll('.qa-flow .qf');q[0].classList.add('lit');setTimeout(()=>q[1].classList.add('lit'),500);c.querySelectorAll('.qa-list li').forEach((li,i)=>setTimeout(()=>li.classList.add('ok'),900+i*550));setTimeout(()=>q[2].classList.add('lit'),900+4*550);},{threshold:.4}).observe(c);})();
 /* FAQ: satu terbuka, yang lain menutup halus */
 document.querySelectorAll('#faq .q').forEach(q=>q.querySelector('button').addEventListener('click',()=>{
   const open=q.classList.contains('open');
