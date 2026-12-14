@@ -279,7 +279,7 @@ section{padding:90px 0}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative}
-.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f6dd92,var(--gold2));color:#1a1405;font-weight:800;margin-bottom:14px}
+.step:after{counter-increment:s;content:counter(s);position:absolute;top:24px;right:24px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f6dd92,var(--gold2));color:#1a1405;font-weight:800;margin-bottom:14px}
 .step h3{font-size:18px;margin-bottom:4px}
 .step p{color:var(--muted);font-size:15px}
 /* package */
@@ -364,7 +364,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .tri{display:flex;flex-direction:column;gap:5px;margin-top:4px}.tri i{font-style:normal}.tri em{font-style:normal;color:#f2c96b;font-weight:600}
 .pay{margin-top:14px;text-align:center}.payb{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
 .payb span{font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid #ffffff22;color:#cfd5f2;background:#ffffff08}
-.payb .qris{color:#0b1030;background:linear-gradient(135deg,#f2c96b,#e9a84a);border:0}
+.payb span{pointer-events:none;cursor:default}
 .pay p{margin:0 auto 6px;font-size:13px;line-height:1.5;color:#cfd5f2;max-width:330px}.pay p b{color:#f2c96b}.pay small{font-size:11.5px;color:#7f88b0}
 .cd{margin:20px 0 22px;padding:14px;border-radius:16px;background:#ffffff08;border:1px solid #e8c46a33}
 .cdt{font-size:13px;color:var(--muted);margin-bottom:10px}.cdt b{color:var(--cream)}
@@ -575,6 +575,11 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .msg.c .who i{font-style:normal;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;background:#d97757;color:#fff}
 .msg.c .who~.who{display:none}
 @media(max-width:720px){.tbox{font-size:12.5px;letter-spacing:-.01em}}
+
+.step.lux h3{margin-top:2px}
+.s3wide{max-width:760px;margin:18px auto 0;padding:14px 18px;gap:18px}
+.s3wide .fan{flex:0 0 auto}
+@media(max-width:720px){.s3wide{margin-top:14px}}
 </style>
 </head>
 <body>
@@ -753,8 +758,9 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  <div class="steps" style="margin-top:56px">
   <div class="step lux"><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel satu pesan pembuka yang sudah kami siapkan. Cukup sekali.</p></div>
   <div class="step lux"><h3>Ketik 1 ide</h3><p>Claude langsung bikinin naskah dengan pembuka 3 detik yang bikin penasaran. Kamu tinggal bikin suaranya (rekam sendiri atau pakai pengisi suara AI).</p></div>
-  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, videonya langsung jadi. Pas buat TikTok, Reels, dan Shorts.</p><div class="s3x"><div class="fan f5"><img src="media/sampul_s5.jpg" alt=""><img src="media/sampul_s1.jpg" alt=""><img src="media/sampul_s4.jpg" alt="Contoh sampul Lunanima"><img src="media/sampul_s6.jpg" alt=""><img src="media/sampul_s3.jpg" alt=""></div><p><b>Plus sampul clickbait</b> yang bikin orang berhenti scroll, judul, dan hashtag yang lagi tren. Tenang aja, Claude yang riset sendiri di TikTok, IG, dan YouTube, disesuaikan sama naskah kamu.</p></div></div>
+  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, videonya langsung jadi. Pas buat TikTok, Reels, dan Shorts.</p></div>
  </div>
+ <div class="s3x s3wide"><div class="fan f5"><img src="media/sampul_s5.jpg" alt=""><img src="media/sampul_s1.jpg" alt=""><img src="media/sampul_s4.jpg" alt="Contoh sampul Lunanima"><img src="media/sampul_s6.jpg" alt=""><img src="media/sampul_s3.jpg" alt=""></div><p><b>Plus sampul clickbait</b> yang bikin orang berhenti scroll, judul, dan hashtag yang lagi tren. Tenang aja, Claude yang riset sendiri di TikTok, IG, dan YouTube, disesuaikan sama naskah kamu.</p></div>
 </section>
 
 <section id="harga" class="rv">
@@ -770,7 +776,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
    <div class="cd" id="cd"><div class="cdt">Harga promo berakhir <b>31 Desember 2026</b></div><div class="cdn"><div><b id="cd-d">0</b><span>hari</span></div><div><b id="cd-h">0</b><span>jam</span></div><div><b id="cd-m">0</b><span>menit</span></div><div><b id="cd-s">0</b><span>detik</span></div></div><div class="cdx">Mulai 1 Januari 2027 harga kembali normal <span class="sbc"></span>.</div></div>
    <a class="btn buy" href="#" style="width:100%">Ambil Lunanima</a>
    <div class="req">*Dipakai bersama akun Claude Pro kamu</div>
-   <div class="pay"><div class="payb"><span class="qris">QRIS</span><span>Bank</span><span>E-wallet</span></div><p>Bayar pakai QRIS dari aplikasi bank atau e-wallet apa aja. Setelah bayar, file <b>langsung bisa diunduh</b> dan langsung kamu pakai.</p><small>🔒 Pembayaran aman lewat Lynk.id</small></div>
+   <div class="pay"><div class="payb"><span>QRIS</span><span>Bank</span><span>E-wallet</span></div><p>Bayar pakai QRIS dari aplikasi bank atau e-wallet apa aja. Setelah bayar, file <b>langsung bisa diunduh</b> dan langsung kamu pakai.</p><small>🔒 Pembayaran aman lewat Lynk.id</small></div>
   </div>
  </div>
 </section>
@@ -883,7 +889,7 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting&&!running){running=true;run
 if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  document.querySelectorAll('.lux').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
   c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
-  c.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-4}deg) rotateY(${(x/r.width-.5)*4}deg) translateY(-4px)`;});
+  c.style.transform='translateY(-4px)';});
   c.addEventListener('mouseleave',()=>{c.style.transform=''});});}
 /* tombol beli melayang di HP setelah lewat hero */
 const sb=document.getElementById('sbar'),hero=document.querySelector('.hero'),cl=document.querySelector('.closing');
