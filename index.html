@@ -4,217 +4,408 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunanima — Bikin Animasi Cerita Pakai Claude</title>
-<meta name="description" content="Library animasi Blender siap pakai: karakter 2D ekspresif di dunia 3D yang hidup, kamera sinematik yang mengikuti cerita, update seumur hidup.">
-<meta property="og:title" content="Lunanima — Library Animasi Blender">
-<meta property="og:description" content="Dibuat di Blender sungguhan, bukan video AI. Karakter ekspresif, dunia hidup, kamera sinematik.">
+<meta name="description" content="Dunia, karakter, dan kameranya sudah kami bangun. Claude kamu tinggal menjalankan ide kamu. Animasi cerita kualitas sinematik, dibuat di Blender sungguhan.">
+<meta property="og:title" content="Lunanima — Bikin Animasi Cerita Pakai Claude">
+<meta property="og:description" content="Dunia, karakter, dan kameranya sudah kami bangun. Claude kamu tinggal menjalankan ide kamu.">
 <meta property="og:image" content="https://lunanima.my.id/media/og.jpg">
+<meta name="theme-color" content="#0a1030">
 <link rel="icon" href="media/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1230;--navy2:#141d45;--gold:#e8c46a;--cream:#f6ecd4;--muted:#a9b0d0}
+:root{--navy:#0a1030;--navy2:#121a44;--card:#10183c;--line:#ffffff14;--gold:#e8c46a;--gold2:#d4a944;--cream:#f6ecd4;--muted:#a3abcf;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--navy);color:var(--cream);line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--navy);color:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:
-radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff6 50%,transparent),
+radial-gradient(1px 1px at 12% 18%,#fff9 50%,transparent),radial-gradient(1px 1px at 72% 12%,#fff7 50%,transparent),
 radial-gradient(1.5px 1.5px at 40% 60%,#fff5 50%,transparent),radial-gradient(1px 1px at 88% 70%,#fff7 50%,transparent),
 radial-gradient(1px 1px at 25% 85%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 60% 35%,#fff4 50%,transparent),
-radial-gradient(ellipse at 80% -10%,#2a3a8a55,transparent 60%),var(--navy)}
+radial-gradient(1px 1px at 92% 40%,#fff6 50%,transparent),radial-gradient(1px 1px at 5% 55%,#fff6 50%,transparent),
+radial-gradient(ellipse at 85% -10%,#2f3f9a55,transparent 60%),radial-gradient(ellipse at 0% 100%,#e8c46a10,transparent 50%),var(--navy)}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:#0a1030b3;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:50%}
-.brand span{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold)}
-.btn{display:inline-block;background:linear-gradient(135deg,#f3d88c,#d4a944);color:#1a1405;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:999px;box-shadow:0 6px 24px #e8c46a40;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
+.brand img{width:38px;height:38px;border-radius:50%}
+.brand span{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold);line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#f6dd92,var(--gold2));color:#1a1405;font-weight:800;text-decoration:none;padding:15px 30px;border-radius:999px;box-shadow:0 8px 30px #e8c46a40,inset 0 1px 0 #fff8;transition:transform .35s var(--ease),box-shadow .35s var(--ease);border:0;cursor:pointer;font:inherit;font-weight:800}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px #e8c46a60,inset 0 1px 0 #fff8}
 .btn.sm{padding:9px 18px;font-size:14px}
-.ghost{background:transparent;color:var(--cream);border:1px solid #ffffff40;box-shadow:none}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 70px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.15;font-weight:800}
-h1 em{font-style:normal;color:var(--gold)}
-.lead{color:var(--muted);font-size:18px;margin:18px 0 28px;max-width:520px}
-.badge{display:inline-block;border:1px solid #e8c46a66;color:var(--gold);font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:16px}
-.phone{justify-self:center;width:min(300px,80vw);aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:6px solid #1f2a5c;box-shadow:0 20px 60px #000a,0 0 80px #e8c46a22}
-.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.btn.ghost{background:#ffffff08;color:var(--cream);border:1px solid #ffffff30;box-shadow:none;font-weight:600}
+.btn.ghost:hover{background:#ffffff14}
+.eyebrow{display:inline-block;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h1 em,h2 em{font-style:normal;background:linear-gradient(135deg,#fbe7a8,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.015em}
+.center{text-align:center}
+.sub{color:var(--muted);font-size:17px;max-width:600px;margin:12px auto 0}
+section{padding:90px 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:60px 0 50px}
+.lead{color:var(--muted);font-size:19px;margin:20px 0 30px;max-width:540px}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:60px 0}
-h2{font-size:clamp(26px,3.5vw,36px);text-align:center;margin-bottom:10px}
-.sub{text-align:center;color:var(--muted);margin-bottom:40px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:linear-gradient(180deg,#18224f,#111a3e);border:1px solid #ffffff14;border-radius:18px;padding:24px;opacity:0;transform:translateY(20px);transition:all .6s}
-.card.in{opacity:1;transform:none}
-.card .ic{font-size:28px;margin-bottom:10px}
-.card h3{font-size:18px;margin-bottom:6px;color:var(--gold)}
-.card p{color:var(--muted);font-size:15px}
-.showcase{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-.showcase .phone{width:min(240px,42vw)}
-.pkg{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
-.list{list-style:none}
-.list li{padding:12px 0 12px 34px;border-bottom:1px solid #ffffff12;position:relative}
-.list li:before{content:"☾";position:absolute;left:4px;color:var(--gold);font-size:18px}
-.price{background:linear-gradient(160deg,#1d2860,#121a40);border:1px solid #e8c46a55;border-radius:22px;padding:30px;text-align:center;position:sticky;top:20px}
-.price .tag{color:var(--muted);font-size:14px}
-.price .coret{color:var(--muted);text-decoration:line-through;font-size:18px;margin-top:6px}
-.price .amt{font-size:40px;font-weight:800;color:var(--gold);margin:8px 0}
-.price small{display:block;color:var(--muted);margin:12px 0 22px}
-.faq details{background:#111a3e;border:1px solid #ffffff14;border-radius:14px;padding:16px 20px;margin-bottom:12px}
-.faq summary{cursor:pointer;font-weight:600}
-.faq p{color:var(--muted);margin-top:10px}
-.limit{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto}
-.lbox{background:#111a3e;border:1px solid #ffffff14;border-radius:18px;padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{font-size:13px;color:var(--cream);background:#ffffff0a;border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+.chip b{color:var(--gold)}
+.phone{position:relative;width:min(310px,78vw);aspect-ratio:9/16;border-radius:34px;overflow:hidden;border:7px solid #1c2658;box-shadow:0 30px 80px #000b,0 0 100px #e8c46a1f;background:#000}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .phone{justify-self:center}
+.glow{position:absolute;inset:-40px;background:radial-gradient(circle,#e8c46a22,transparent 65%);z-index:-1}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+.stat .n{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--gold);letter-spacing:-.02em}
+.stat .l{color:var(--muted);font-size:14px}
+.src{color:#7f88b0;font-size:12px;text-align:center;margin-top:14px}
+/* cocok */
+.fit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.fit .c{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 26px;transition:transform .5s var(--ease),border-color .5s,box-shadow .5s}
+.fit .c:after{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-70px;border-radius:50%;background:radial-gradient(circle,#e8c46a2e,transparent 70%);transition:transform .7s var(--ease)}
+.fit .c:hover{transform:translateY(-6px);border-color:#e8c46a66;box-shadow:0 20px 50px #0007}
+.fit .c:hover:after{transform:scale(1.6)}
+.fit .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#2a3680,#151d4a);border:1px solid #e8c46a40;box-shadow:inset 0 1px 0 #ffffff1a;margin-bottom:18px}
+.fit h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+.fit p{color:var(--muted);font-size:15px}
+.fit .tag{display:inline-block;margin-top:14px;font-size:12px;color:var(--gold);font-weight:700}
+.rv .fit .c{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .5s,box-shadow .5s}
+.rv.in .fit .c{opacity:1;transform:none}
+.rv.in .fit .c:hover{transform:translateY(-6px)}
+/* carousel */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 20px 20px;margin:0 -20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.vid{flex:0 0 220px;scroll-snap-align:center;position:relative;cursor:pointer}
+.vid .phone{width:220px;border-width:5px;border-radius:26px;transition:transform .5s var(--ease)}
+.vid:hover .phone{transform:translateY(-6px)}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .3s}
+.vid .play span{width:58px;height:58px;border-radius:50%;background:#0a1030a6;backdrop-filter:blur(6px);border:1px solid #ffffff40;display:grid;place-items:center;font-size:20px;color:var(--gold)}
+.vid.playing .play{opacity:0}
+.vid .cap{font-size:14px;margin-top:12px;font-weight:600}
+.vid .cap small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.hint{color:var(--muted);font-size:13px;text-align:center}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .5s var(--ease),border-color .5s}
+.fcard:hover{transform:translateY(-6px);border-color:#e8c46a55}
+.fcard .media{aspect-ratio:4/5;overflow:hidden;background:#000}
+.fcard video{width:100%;height:100%;object-fit:cover;display:block}
+.fcard .tx{padding:18px 18px 22px}
+.fcard h3{font-size:17px;color:var(--gold);margin-bottom:4px}
+.fcard p{color:var(--muted);font-size:14px}
+/* secret weapons */
+.weap{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+.w{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(160deg,#18225a,#0f1739);border:1px solid var(--line);border-radius:22px;padding:26px}
+.w .ic{flex:0 0 52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:#e8c46a18;border:1px solid #e8c46a40}
+.w h3{font-size:18px;margin-bottom:4px}
+.w p{color:var(--muted);font-size:15px}
+.w.hl{grid-column:1/-1;border-color:#e8c46a66;background:linear-gradient(135deg,#232f74,#121a44)}
+.w.hl h3{color:var(--gold)}
+.loop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--cream)}
+.loop span{background:#ffffff0d;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.loop i{color:var(--gold);font-style:normal}
+/* limit */
+.limit{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:880px;margin:44px auto 0}
+.lbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
 .lbox.good{border-color:#e8c46a66;background:linear-gradient(180deg,#1d2860,#121a40)}
 .lbox h3{font-size:17px;margin-bottom:14px}
 .lbox.good h3{color:var(--gold)}
-.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px;color:var(--muted)}
-.row span{flex:0 0 120px}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px;color:var(--muted)}
+.row span{flex:0 0 130px}
 .bar{flex:1;height:10px;border-radius:99px;background:#ffffff10;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:#e0707a}
-.good .bar i{background:linear-gradient(90deg,#f3d88c,#d4a944)}
-.total{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff14;font-weight:600}
-.note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
-@media(max-width:800px){.limit{grid-template-columns:1fr}.row span{flex-basis:105px}}
-footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;border-top:1px solid #ffffff12}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:#e0707a;transition:width 1.4s var(--ease)}
+.good .bar i{background:linear-gradient(90deg,#f3d88c,var(--gold2))}
+.total{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:600}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f6dd92,var(--gold2));color:#1a1405;font-weight:800;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:15px}
+/* package */
+.pkg{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;margin-top:44px}
+.list{list-style:none}
+.list li{padding:14px 0 14px 36px;border-bottom:1px solid var(--line);position:relative}
+.list li:before{content:"☾";position:absolute;left:4px;top:12px;color:var(--gold);font-size:19px}
+.price{background:linear-gradient(160deg,#202c6c,#111940);border:1px solid #e8c46a66;border-radius:26px;padding:32px;text-align:center;position:sticky;top:90px;box-shadow:0 20px 60px #0008}
+.pill{display:inline-block;background:#e8c46a22;color:var(--gold);border:1px solid #e8c46a55;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+.coret{color:var(--muted);text-decoration:line-through;font-size:18px;margin-top:14px}
+.amt{font-size:46px;font-weight:800;color:var(--gold);letter-spacing:-.02em;line-height:1.1}
+.save{color:#7fd6a4;font-size:13px;font-weight:600;margin-top:4px}
+.slots{margin:20px 0 22px;text-align:left}
+.slots .t{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.slots .t b{color:var(--cream)}
+.slots .bar{height:8px}
+.slots .bar i{background:linear-gradient(90deg,#f3d88c,var(--gold2))}
+.price small{display:block;color:var(--muted);margin-top:14px;font-size:13px}
+.req{margin-top:12px;font-size:13px;color:var(--cream);background:#ffffff0a;border-radius:12px;padding:10px}
+/* faq accordion */
+.faq{max-width:780px;margin:44px auto 0}
+.q{border:1px solid var(--line);background:var(--card);border-radius:18px;margin-bottom:12px;transition:border-color .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease)}
+.q:hover{border-color:#ffffff2e}
+.q.open{border-color:#e8c46a66;background:linear-gradient(180deg,#18225a,#10183c);box-shadow:0 12px 40px #0006}
+.q button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;cursor:pointer;font-weight:600;font-size:16px}
+.q button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:18px}
+.chev{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff0d;border:1px solid var(--line);transition:transform .5s var(--ease),background .4s,border-color .4s}
+.chev svg{width:12px;height:12px;stroke:var(--cream);transition:stroke .4s}
+.q.open .chev{transform:rotate(180deg);background:#e8c46a22;border-color:#e8c46a66}
+.q.open .chev svg{stroke:var(--gold)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.a>div{overflow:hidden}
+.a p{padding:0 22px 22px;color:var(--muted);opacity:0;transform:translateY(-6px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.q.open .a p{opacity:1;transform:none;transition-delay:.12s}
+/* closing */
+.closing{position:relative;margin:40px 0 0;border-radius:32px;overflow:hidden;padding:80px 24px;text-align:center;background:radial-gradient(circle at 50% 0%,#3a4cb0,#141c4a 60%,#0d1434);border:1px solid #e8c46a44}
+.closing .moon{position:absolute;width:260px;height:260px;border-radius:50%;right:-60px;top:-80px;box-shadow:-40px 30px 0 0 #e8c46a2a;opacity:.9}
+.closing h2{font-size:clamp(32px,5vw,54px)}
+.closing p{color:#c8cdea;font-size:18px;max-width:560px;margin:16px auto 30px}
+.closing .cta-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.closing .btn{min-width:min(360px,100%)}
+footer{text-align:center;color:#7f88b0;font-size:13px;padding:50px 0 60px}
 .sticky-buy{display:none}
-@media(max-width:800px){
- .hero,.pkg{grid-template-columns:1fr}.hero{text-align:center;padding-top:20px}.lead{margin-left:auto;margin-right:auto}.cta-row{justify-content:center}
- .grid{grid-template-columns:1fr}
- .sticky-buy{display:block;position:fixed;left:16px;right:16px;bottom:14px;text-align:center;z-index:9}
- footer{padding-bottom:100px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .hero,.pkg{grid-template-columns:1fr}.hero{text-align:center;padding-top:30px}.lead{margin-left:auto;margin-right:auto}.cta-row,.chips{justify-content:center}
+ .feat{grid-template-columns:repeat(2,1fr)}.proof{grid-template-columns:1fr}.steps,.weap,.limit,.fit{grid-template-columns:1fr}
+ .price{position:static}
+ section{padding:64px 0}
+ .sticky-buy{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:30;transform:translateY(120%);transition:transform .5s var(--ease)}
+ .sticky-buy.show{transform:none}
+ footer{padding-bottom:110px}
+ .row span{flex-basis:112px}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
- <a class="brand" href="#"><img src="media/logo.png" alt="Lunanima"><span>Lunanima</span></a>
- <a class="btn sm buy" href="#">Beli Sekarang</a>
-</nav>
 
+<nav><div class="wrap">
+ <a class="brand" href="#"><img src="media/logo.png" alt="Lunanima"><span>Lunanima</span></a>
+ <a class="btn sm buy" href="#harga">Beli Sekarang</a>
+</div></nav>
+
+<div class="wrap">
 <header class="hero">
  <div>
-  <div class="badge">☾ Dibuat di Blender sungguhan, bukan video AI</div>
+  <span class="eyebrow">Animasi cerita · dibuat di Blender sungguhan</span>
   <h1>Dunia, karakter, dan kameranya <em>sudah kami bangun.</em></h1>
-  <p class="lead">Claude kamu tinggal menjalankan ide kamu. Kirim naskah + suara, animasi cerita siap upload. Hemat limit, cukup Claude Pro.</p>
+  <p class="lead">Claude kamu tinggal menjalankan ide kamu. Kirim naskah dan suara, jadi animasi cerita kelas sinematik yang siap upload.</p>
   <div class="cta-row">
-   <a class="btn buy" href="#">Beli Sekarang</a>
-   <a class="btn ghost" href="#contoh">Lihat contoh</a>
+   <a class="btn buy" href="#harga">Ambil Lunanima</a>
+   <a class="btn ghost" href="#contoh">▶ Tonton contohnya</a>
+  </div>
+  <div class="chips">
+   <span class="chip">🎬 <b>Bukan</b> video AI</span>
+   <span class="chip">✍️ <b>Tanpa</b> skill animasi</span>
+   <span class="chip">♾️ Update <b>seumur hidup</b></span>
   </div>
  </div>
- <div class="phone"><video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+ <div class="phone"><div class="glow"></div><video src="media/reel.mp4" poster="media/reel.jpg" autoplay muted loop playsinline preload="auto"></video></div>
 </header>
 
-<section>
- <h2>Kenapa Lunanima beda?</h2>
- <p class="sub">Bukan sekadar template. Ini mesin konten yang terus diasah.</p>
- <div class="grid">
-  <div class="card"><div class="ic">🎥</div><h3>Kamera ikut cerita</h3><p>Drone, ikut dari belakang, sudut pandang tokoh. Kamera bergerak ke apa yang sedang diceritakan, bukan diam di depan.</p></div>
-  <div class="card"><div class="ic">🌆</div><h3>Dunia yang hidup</h3><p>Kota, gang, rumah, kendaraan, orang lalu-lalang. Detail di setiap sudut, tanpa latar kosong.</p></div>
-  <div class="card"><div class="ic">🎭</div><h3>Karakter ekspresif</h3><p>Ekspresi kaget, panik, jijik, santai, sinkron dengan narasi. Konsisten dari shot ke shot.</p></div>
-  <div class="card"><div class="ic">🎨</div><h3>Warna sinematik</h3><p>Color grade kaya tapi natural, cahaya dan bayangan nyata dari render Blender.</p></div>
-  <div class="card"><div class="ic">📈</div><h3>Dibentuk dari data</h3><p>Hook, sampul, dan alur diasah dari video yang benar-benar FYP. Salah satunya tembus 388 ribu views dan 2.200+ share.</p></div>
-  <div class="card"><div class="ic">♾️</div><h3>Update seumur hidup</h3><p>Kualitas naik bertahap setiap hari. Laporkan bug atau ide, masuk ke versi berikutnya.</p></div>
+<section class="rv">
+ <div class="center"><span class="eyebrow">Hasil nyata</span><h2>Penonton <em>betah</em> nonton sampai habis.</h2>
+ <p class="sub">Angka dari video yang dibuat dengan sistem yang sama persis dengan yang kamu beli.</p></div>
+ <div class="proof">
+  <div class="stat"><div class="n" data-count="388">0</div><div class="l">ribu views di satu video</div></div>
+  <div class="stat"><div class="n" data-count="2200" data-plus="1">0</div><div class="l">kali dibagikan penonton</div></div>
+  <div class="stat"><div class="n">0</div><div class="l">animator yang perlu kamu sewa</div></div>
+ </div>
+ <p class="src">Sumber: Instagram Insights akun Lunanima.</p>
+</section>
+
+<section class="rv">
+ <div class="center"><span class="eyebrow">Untuk siapa?</span><h2>Lunanima cocok untuk kamu <em>yang...</em></h2></div>
+ <div class="fit">
+  <div class="c"><div class="ic">🎭</div><h3>Mau viral tanpa tampil di kamera</h3><p>Channel faceless: wajah kamu nggak perlu muncul, karakter kami yang jadi bintangnya.</p><span class="tag">FACELESS</span></div>
+  <div class="c"><div class="ic">✍️</div><h3>Punya cerita, tapi nggak bisa animasi</h3><p>Nggak perlu belajar software rumit atau coding. Ide kamu cukup ditulis.</p><span class="tag">TANPA SKILL</span></div>
+  <div class="c"><div class="ic">📺</div><h3>Mau bangun channel seri</h3><p>Horor, misteri, sejarah, komedi, romansa. Tokoh konsisten bikin penonton nungguin part berikutnya.</p><span class="tag">BIKIN NAGIH</span></div>
+  <div class="c"><div class="ic">⏱️</div><h3>Sibuk, tapi mau upload rutin</h3><p>Render jalan sendiri. Tinggal tidur, bangun videonya sudah jadi.</p><span class="tag">HEMAT WAKTU</span></div>
+  <div class="c"><div class="ic">💼</div><h3>Mau jual jasa video</h3><p>Bikin video cerita untuk UMKM, brand, atau sekolah dengan kualitas yang bikin klien kaget.</p><span class="tag">CUAN</span></div>
+  <div class="c"><div class="ic">🚀</div><h3>Bosan konten template</h3><p>Hasil sinematik yang beda dari video cepat-jadi di timeline. Penonton langsung notice.</p><span class="tag">BEDA KELAS</span></div>
  </div>
 </section>
 
-<section>
- <h2>Cara kerjanya</h2>
- <p class="sub">Tiga langkah, tanpa harus bisa animasi.</p>
- <div class="grid">
-  <div class="card"><div class="ic">1️⃣</div><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel Prompt Mulai yang sudah kami siapkan.</p></div>
-  <div class="card"><div class="ic">2️⃣</div><h3>Kirim naskah + suara</h3><p>Kirim naskah dan file mp3 kamu, atau minta Claude bikinin ide dan naskahnya.</p></div>
-  <div class="card"><div class="ic">3️⃣</div><h3>Video jadi</h3><p>Claude merakit shot dari dunia dan karakter siap pakai, lalu merender videonya. Kamu tinggal upload.</p></div>
+<section id="contoh" class="rv">
+ <div class="center"><span class="eyebrow">Nyalakan suaranya</span><h2>Satu standar. <em>Kualitas sinematik.</em></h2>
+ <p class="sub">Bukan puluhan gaya yang setengah jadi. Kami fokus ke satu gaya dan menggarapnya serius. Ketuk untuk memutar.</p></div>
+ <div class="rail" id="rail">
+  <div class="vid"><div class="phone"><video src="media/c1.mp4" poster="media/c1.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Kota yang terbakar<small>Seri zombie</small></div></div>
+  <div class="vid"><div class="phone"><video src="media/c3.mp4" poster="media/c3.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">London, 1888<small>Misteri sejarah</small></div></div>
+  <div class="vid"><div class="phone"><video src="media/c2.mp4" poster="media/c2.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Malam hujan, dikepung<small>Seri zombie · versi English</small></div></div>
+  <div class="vid"><div class="phone"><video src="media/c4.mp4" poster="media/c4.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Rahasia trik sendok<small>Fakta unik</small></div></div>
+  <div class="vid"><div class="phone"><video src="media/c5.mp4" poster="media/c5.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Surat dari penjara<small>Komedi keluarga · FYP</small></div></div>
+  <div class="vid"><div class="phone"><video src="media/c6.mp4" poster="media/c6.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Kucing lawan anjing zombie<small>Seri zombie</small></div></div>
+  <div class="vid"><div class="phone"><video src="media/c7.mp4" poster="media/c7.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Penyelamat bermotor<small>Seri zombie · versi English</small></div></div>
+  <div class="vid"><div class="phone"><video src="media/c8.mp4" poster="media/c8.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Kenapa mabuk di mobil?<small>Sains sehari-hari</small></div></div>
+ </div>
+ <p class="hint">← geser untuk lihat semua →</p>
+</section>
+
+<section class="rv">
+ <div class="center"><span class="eyebrow">Kenapa penonton nggak skip</span><h2>Empat hal yang bikin <em>orang berhenti scroll.</em></h2></div>
+ <div class="feat">
+  <div class="fcard"><div class="media"><video src="media/f_dunia.mp4" poster="media/f_dunia.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Dunia yang hidup</h3><p>Kota, gang, rumah, hujan, lampu jalan. Detail di setiap sudut, nggak ada latar kosong.</p></div></div>
+  <div class="fcard"><div class="media"><video src="media/f_kamera.mp4" poster="media/f_kamera.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Kamera ikut cerita</h3><p>Terbang dari atas, ikut dari belakang, lihat dari mata tokoh. Kamera selalu menunjuk yang sedang diceritakan.</p></div></div>
+  <div class="fcard"><div class="media"><video src="media/f_gerak.mp4" poster="media/f_gerak.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Gerak yang halus</h3><p>Jalan, lari, naik motor, nggak kaku. Benda dipegang beneran, nggak melayang.</p></div></div>
+  <div class="fcard"><div class="media"><video src="media/f_ekspresi.mp4" poster="media/f_ekspresi.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Ekspresi yang kena</h3><p>Kaget, panik, jijik, santai, pas dengan narasi. Wajah tokoh sama dari awal sampai akhir.</p></div></div>
  </div>
 </section>
 
-<section>
- <h2>Kenapa limit Claude nggak cepat habis?</h2>
- <p class="sub">Yang bikin limit habis itu bukan render-nya, tapi Claude yang harus mikir dan nulis banyak.</p>
+<section class="rv">
+ <div class="center"><span class="eyebrow">Senjata rahasia</span><h2>Yang bikin Lunanima <em>beda kelas.</em></h2></div>
+ <div class="weap">
+  <div class="w hl"><div class="ic">🌙</div><div><h3>Makin bagus setiap video</h3><p>Setiap animasi yang kami buat jadi bahan latihan. Bug yang ketemu langsung kami perbaiki di intinya, dunia dan karakter baru ditambahkan, lalu semuanya masuk ke update kamu. Gratis, selamanya.</p>
+   <div class="loop"><span>Video dibuat</span><i>→</i><span>Dicek & dievaluasi</span><i>→</i><span>Library di-upgrade</span><i>→</i><span>Video berikutnya lebih bagus</span></div></div></div>
+  <div class="w"><div class="ic">🧱</div><div><h3>Semua bahan sudah jadi</h3><p>Dunia, karakter, props, kamera, warna. Claude tinggal menyusun, jadi limit kamu awet.</p></div></div>
+  <div class="w"><div class="ic">🔍</div><div><h3>Cek bug otomatis</h3><p>Sebelum render, sistem mengecek tembus-tembusan, benda melayang, dan frame hitam.</p></div></div>
+  <div class="w"><div class="ic">📈</div><div><h3>Dibentuk dari data FYP</h3><p>Hook 3 detik, sampul, dan alur diasah dari video yang benar-benar ramai.</p></div></div>
+  <div class="w"><div class="ic">🎬</div><div><h3>Blender asli, bukan AI</h3><p>Nggak ada wajah meleleh atau tokoh yang berubah tiap adegan. Konsisten, bisa dipakai jadi seri.</p></div></div>
+ </div>
+</section>
+
+<section class="rv">
+ <div class="center"><span class="eyebrow">Hemat limit</span><h2>Kenapa limit Claude <em>nggak cepat habis?</em></h2>
+ <p class="sub">Yang bikin limit habis itu bukan render-nya, tapi Claude yang harus mikir dan nulis banyak.</p></div>
  <div class="limit">
   <div class="lbox">
    <h3>😮‍💨 Bikin dari nol</h3>
-   <div class="row"><span>Nulis kode dunia</span><div class="bar"><i style="width:95%"></i></div></div>
-   <div class="row"><span>Bikin karakter</span><div class="bar"><i style="width:85%"></i></div></div>
-   <div class="row"><span>Revisi bolak-balik</span><div class="bar"><i style="width:90%"></i></div></div>
-   <div class="row"><span>Cek gambar render</span><div class="bar"><i style="width:70%"></i></div></div>
-   <div class="row"><span>Render video</span><div class="bar"><i style="width:4%"></i></div></div>
+   <div class="row"><span>Nulis kode dunia</span><div class="bar"><i data-w="95"></i></div></div>
+   <div class="row"><span>Bikin karakter</span><div class="bar"><i data-w="85"></i></div></div>
+   <div class="row"><span>Revisi bolak-balik</span><div class="bar"><i data-w="90"></i></div></div>
+   <div class="row"><span>Cek gambar render</span><div class="bar"><i data-w="70"></i></div></div>
+   <div class="row"><span>Render video</span><div class="bar"><i data-w="4"></i></div></div>
    <div class="total">Limit cepat habis, video belum tentu jadi.</div>
   </div>
   <div class="lbox good">
    <h3>🌙 Pakai Lunanima</h3>
-   <div class="row"><span>Dunia (sudah jadi)</span><div class="bar"><i style="width:4%"></i></div></div>
-   <div class="row"><span>Karakter (sudah jadi)</span><div class="bar"><i style="width:4%"></i></div></div>
-   <div class="row"><span>Susun rencana shot</span><div class="bar"><i style="width:25%"></i></div></div>
-   <div class="row"><span>Cek otomatis</span><div class="bar"><i style="width:4%"></i></div></div>
-   <div class="row"><span>Render video</span><div class="bar"><i style="width:4%"></i></div></div>
-   <div class="total">Dunia, karakter, dan kamera sudah jadi. Claude cuma menyusun, komputer yang kerja.</div>
+   <div class="row"><span>Dunia (sudah jadi)</span><div class="bar"><i data-w="4"></i></div></div>
+   <div class="row"><span>Karakter (sudah jadi)</span><div class="bar"><i data-w="4"></i></div></div>
+   <div class="row"><span>Susun rencana shot</span><div class="bar"><i data-w="25"></i></div></div>
+   <div class="row"><span>Cek otomatis</span><div class="bar"><i data-w="4"></i></div></div>
+   <div class="row"><span>Render video</span><div class="bar"><i data-w="4"></i></div></div>
+   <div class="total">Claude cuma menyusun, komputer yang kerja.</div>
   </div>
  </div>
- <p class="note">Ibarat masak: kami sudah siapkan semua bahan dan bumbunya, Claude tinggal menata di piring. Grafik hanya ilustrasi.</p>
+ <p class="note">Ibarat masak: bahan dan bumbunya sudah kami siapkan, Claude tinggal menata di piring. Grafik hanya ilustrasi.</p>
 </section>
 
-<section id="contoh">
- <h2>Contoh hasilnya</h2>
- <p class="sub">Potongan dari seri zombie Lunanima, 100% dirender di Blender.</p>
- <div class="showcase">
-  <div class="phone"><video src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline preload="none" controls></video></div>
-  <div class="phone"><video src="media/clip2.mp4" poster="media/clip2.jpg" muted loop playsinline preload="none" controls></video></div>
+<section class="rv">
+ <div class="center"><span class="eyebrow">Semudah chatting</span><h2>Cuma <em>tiga langkah.</em></h2></div>
+ <div class="steps">
+  <div class="step"><h3>Buka Claude</h3><p>Unggah file Lunanima, tempel Prompt Mulai. Cukup sekali.</p></div>
+  <div class="step"><h3>Kirim naskah + suara</h3><p>Atau minta Claude bikinin ide dan naskahnya sekalian.</p></div>
+  <div class="step"><h3>Video jadi</h3><p>File MP4 9:16 siap untuk TikTok, Reels, dan Shorts.</p></div>
  </div>
 </section>
 
-<section>
- <h2>Isi paket</h2>
- <p class="sub">Semua yang kamu butuhkan untuk mulai bikin video.</p>
+<section id="harga" class="rv">
+ <div class="center"><span class="eyebrow">Isi paket</span><h2>Semua yang kamu butuhkan, <em>sekali bayar.</em></h2></div>
  <div class="pkg">
   <ul class="list">
-   <li>Library karakter 2D ekspresif (berbagai gaya rambut, pakaian, era)</li>
-   <li>Set dunia 3D siap pakai: kota, kampung, interior, jalan, alam</li>
+   <li>Library karakter 2D ekspresif: rambut, pakaian, dan era yang beragam</li>
+   <li>Dunia 3D siap pakai: kota, kampung, interior, jalan, alam, era sejarah</li>
    <li>Props detail dan kendaraan</li>
    <li>Sistem kamera sinematik dan color grade</li>
    <li>Template sampul clickbait dan kartu "part berikutnya"</li>
    <li>Watermark bisa diganti logo dan nama channel kamu</li>
    <li>Prompt Mulai, tinggal salin-tempel ke Claude</li>
-   <li>Panduan PDF bergambar langkah demi langkah</li>
+   <li>Panduan PDF bergambar, satu langkah satu gambar</li>
    <li>Update seumur hidup</li>
   </ul>
   <div class="price">
-   <div class="tag">Harga perkenalan</div>
+   <span class="pill">HARGA PERKENALAN</span>
    <div class="coret" id="coret"></div>
-   <div class="amt" id="harga">Segera</div>
-   <a class="btn buy" href="#" style="width:100%">Beli Sekarang</a>
-   <small>Pembayaran aman lewat Lynk.id<br>⚠️ Butuh akun Claude Pro (Max disarankan)</small>
+   <div class="amt" id="harga-now"></div>
+   <div class="save" id="save"></div>
+   <div class="slots"><div class="t"><span>Khusus <b id="kuota"></b> pembeli pertama</span><span>Sisa <b id="sisa"></b></span></div><div class="bar"><i id="slotbar"></i></div></div>
+   <a class="btn buy" href="#" style="width:100%">Ambil Lunanima</a>
+   <div class="req">⚠️ Butuh akun <b>Claude Pro</b> (Max disarankan)</div>
+   <small>Pembayaran aman lewat Lynk.id · langsung bisa diunduh</small>
   </div>
  </div>
 </section>
 
-<section class="faq">
- <h2>Pertanyaan umum</h2>
- <p class="sub"></p>
- <details><summary>Apa yang saya butuhkan?</summary><p>Akun Claude Pro (Max disarankan). Paket gratis Claude tidak bisa dipakai. Blender dan semua tools lainnya gratis.</p></details>
- <details><summary>Apakah boros limit Claude?</summary><p>Tidak. Dunia, karakter, dan kamera sudah jadi, jadi Claude cukup merakit dan merender. Kalau mau lebih cepat, bisa render di GPU sewaan (opsional, mulai beberapa ribu rupiah per video). Tutorialnya ada di panduan.</p></details>
- <details><summary>Ini video AI?</summary><p>Bukan. Setiap karakter, dunia, dan gerakan kamera dibangun dan dirender di Blender sungguhan.</p></details>
- <details><summary>Bisa dipakai untuk channel saya sendiri?</summary><p>Bisa. Watermark bisa diganti dengan logo dan nama channel kamu.</p></details>
- <details><summary>Bagaimana dengan update?</summary><p>Pembeli dapat update seumur hidup. Setiap versi baru membawa perbaikan dan aset baru.</p></details>
+<section class="rv">
+ <div class="center"><span class="eyebrow">Pertanyaan umum</span><h2>Masih ragu? <em>Wajar.</em></h2></div>
+ <div class="faq" id="faq">
+  <div class="q"><button aria-expanded="false">Apa yang saya butuhkan?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg></span></button><div class="a"><div><p>Akun Claude Pro (Max disarankan). Paket gratis Claude tidak bisa dipakai. Blender dan semua tools lainnya gratis.</p></div></div></div>
+  <div class="q"><button aria-expanded="false">Saya nggak bisa animasi. Bisa?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg></span></button><div class="a"><div><p>Bisa. Kamu cukup kirim naskah dan suara. Dunia, karakter, dan kamera sudah kami siapkan, panduannya satu langkah satu gambar.</p></div></div></div>
+  <div class="q"><button aria-expanded="false">Apakah boros limit Claude?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg></span></button><div class="a"><div><p>Tidak. Claude cukup menyusun dan menjalankan render. Kalau mau lebih cepat, bisa render di GPU sewaan (opsional, mulai beberapa ribu rupiah per video). Tutorialnya ada di panduan.</p></div></div></div>
+  <div class="q"><button aria-expanded="false">Ini video AI?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg></span></button><div class="a"><div><p>Bukan. Setiap karakter, dunia, dan gerakan kamera dibangun dan dirender di Blender sungguhan, jadi tokohnya konsisten dari awal sampai akhir.</p></div></div></div>
+  <div class="q"><button aria-expanded="false">Bisa dipakai untuk channel saya sendiri?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg></span></button><div class="a"><div><p>Bisa. Watermark tinggal diganti dengan logo dan nama channel kamu.</p></div></div></div>
+  <div class="q"><button aria-expanded="false">Bagaimana dengan update?<span class="chev"><svg viewBox="0 0 12 12" fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 4l4 4 4-4"/></svg></span></button><div class="a"><div><p>Sekali beli, update seumur hidup. Setiap versi baru membawa perbaikan, dunia, dan karakter baru. Kamu juga bisa kirim laporan bug atau ide.</p></div></div></div>
+ </div>
 </section>
+
+<div class="closing rv">
+ <div class="moon"></div>
+ <h2>Cerita kamu layak <em>ditonton jutaan orang.</em></h2>
+ <p>Dunianya sudah siap. Karakternya sudah siap. Tinggal ide kamu. <span id="closing-price"></span></p>
+ <div class="cta-col">
+  <a class="btn buy" href="#">Ambil Lunanima Sekarang</a>
+  <a class="btn ghost" href="https://instagram.com/lunanima.id" target="_blank" rel="noopener">Ada pertanyaan? DM Instagram @lunanima.id</a>
+ </div>
+</div>
 </div>
 
-<footer>© 2026 Lunanima.id · Seluruh hak cipta dilindungi</footer>
-<a class="btn buy sticky-buy" href="#">Beli Sekarang</a>
+<footer>© 2026 Lunanima.id · Seluruh hak cipta dilindungi<br>Claude adalah produk Anthropic. Lunanima adalah produk independen.</footer>
+<a class="btn buy sticky-buy" href="#">Ambil Lunanima · <span class="sticky-price"></span></a>
 
 <script>
-// GANTI dua baris ini saja kalau link Lynk.id dan harga sudah siap
-const LINK_BELI = "#";          // contoh: "https://lynk.id/lunanima/xxxx"
-const HARGA = "Rp299.000";      // harga sekarang
-const HARGA_CORET = "Rp599.000"; // harga dicoret (kosongkan "" kalau tidak pakai)
-
-document.getElementById('harga').textContent = HARGA;
-document.getElementById('coret').textContent = HARGA_CORET;
+/* ===== UBAH DI SINI SAJA ===== */
+const LINK_BELI   = "#";            // link produk Lynk.id, contoh "https://lynk.id/lunanima/xxxx"
+const HARGA       = 299000;         // harga sekarang
+const HARGA_CORET = 599000;         // harga dicoret
+const KUOTA       = 100;            // jumlah slot harga perkenalan
+const TERJUAL     = 0;              // ISI dengan jumlah penjualan ASLI dari Lynk.id
+/* ============================= */
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const sisa=Math.max(KUOTA-TERJUAL,0);
+document.getElementById('coret').textContent=rp(HARGA_CORET);
+document.getElementById('harga-now').textContent=rp(HARGA);
+document.getElementById('save').textContent="Hemat "+Math.round((1-HARGA/HARGA_CORET)*100)+"%";
+document.getElementById('kuota').textContent=KUOTA;
+document.getElementById('sisa').textContent=sisa+" slot";
+document.getElementById('closing-price').textContent="Sekali bayar "+rp(HARGA)+", khusus "+KUOTA+" pembeli pertama.";
+document.querySelectorAll('.sticky-price').forEach(e=>e.textContent=rp(HARGA));
 document.querySelectorAll('.buy').forEach(a=>{
-  if(LINK_BELI !== "#"){a.href=LINK_BELI;a.target="_blank";a.rel="noopener";}
+  if(a.getAttribute('href')==='#harga' && a.closest('nav,header')) return;
+  if(LINK_BELI!=="#"){a.href=LINK_BELI;a.target="_blank";a.rel="noopener";}
   else a.addEventListener('click',e=>{e.preventDefault();alert('Pembelian segera dibuka. Pantau Instagram @lunanima.id ya!');});
 });
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%3*0.1)+'s';io.observe(c)});
+/* reveal + animasi saat terlihat */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
+  el.querySelectorAll('#slotbar').forEach(b=>b.style.width=(sisa/KUOTA*100)+'%');
+  el.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count,s=performance.now();const f=n=>{const p=Math.min((n-s)/1400,1),v=Math.round(t*(1-Math.pow(1-p,3)));c.textContent=v.toLocaleString('id-ID')+(c.dataset.plus&&p===1?'+':'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  setTimeout(()=>el.querySelectorAll('.fit .c').forEach(c=>c.style.transitionDelay='0s'),1600);
+  io.unobserve(el);}),{threshold:.12});
+document.querySelectorAll('.fit .c').forEach((c,i)=>c.style.transitionDelay=(i*0.08)+'s');
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* video looping fitur: main hanya saat terlihat */
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
+document.querySelectorAll('.lazyloop').forEach(v=>vo.observe(v));
+/* carousel: ketuk untuk putar dengan suara, satu per satu */
+document.querySelectorAll('.vid').forEach(card=>{const v=card.querySelector('video');
+  card.addEventListener('click',()=>{const on=!v.paused;
+    document.querySelectorAll('.vid video').forEach(o=>{o.pause();o.closest('.vid').classList.remove('playing')});
+    if(!on){v.muted=false;v.currentTime=v.ended?0:v.currentTime;v.play();card.classList.add('playing')}});
+  v.addEventListener('ended',()=>card.classList.remove('playing'));});
+/* FAQ: satu terbuka, yang lain menutup halus */
+document.querySelectorAll('#faq .q').forEach(q=>q.querySelector('button').addEventListener('click',()=>{
+  const open=q.classList.contains('open');
+  document.querySelectorAll('#faq .q.open').forEach(o=>{o.classList.remove('open');o.querySelector('button').setAttribute('aria-expanded','false')});
+  if(!open){q.classList.add('open');q.querySelector('button').setAttribute('aria-expanded','true')}
+}));
+/* tombol beli melayang di HP setelah lewat hero */
+const sb=document.querySelector('.sticky-buy'),hero=document.querySelector('.hero'),cl=document.querySelector('.closing');
+let heroGone=false,closeVis=false;const upd=()=>sb.classList.toggle('show',heroGone&&!closeVis);
+new IntersectionObserver(([e])=>{heroGone=!e.isIntersecting;upd()}).observe(hero);
+new IntersectionObserver(([e])=>{closeVis=e.isIntersecting;upd()}).observe(cl);
 </script>
 </body>
 </html>
