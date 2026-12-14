@@ -507,6 +507,26 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 #sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
 #moonbg{position:fixed;right:-60px;top:12vh;width:240px;height:240px;z-index:-1;pointer-events:none;opacity:.16;filter:blur(.3px);will-change:transform}
 @media(max-width:700px){#moonbg{width:170px;height:170px;right:-50px;opacity:.13}}
+
+.pscreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--ease),filter .6s}
+#pvB{opacity:0}
+.pscreen.c-sin video{filter:contrast(1.08) saturate(1.22) brightness(1.03)}
+.pscreen.c-cer video{filter:brightness(1.14) saturate(1.38) contrast(1.02)}
+.pfog{position:absolute;inset:-20%;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(60% 30% at 30% 70%,#dfe6f2aa,transparent 70%),radial-gradient(50% 25% at 75% 55%,#dfe6f299,transparent 70%),linear-gradient(180deg,transparent 30%,#cfd8e888 75%);filter:blur(8px);animation:pfogm 18s ease-in-out infinite alternate}
+.pscreen.fx-kabut .pfog{opacity:.85}
+.pscreen.w-malam .pfog{filter:blur(8px) brightness(.62)}
+@keyframes pfogm{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.pflash{position:absolute;inset:0;pointer-events:none;background:#e9f0ff;opacity:0}
+.pflash.on{animation:pfl 1s ease-out}
+@keyframes pfl{0%{opacity:0}8%{opacity:.75}16%{opacity:.1}24%{opacity:.55}100%{opacity:0}}
+.pscreen.fx-hujan #prain{opacity:1}
+.pmove{position:absolute;right:12px;bottom:12px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:#0b1030cc;color:var(--gold);border:1px solid #e8c46a55;opacity:0;transition:opacity .3s}
+.pscreen.moving .pmove{opacity:1}
+.pctrl{gap:14px!important}
+.pbtns button{padding:10px 13px!important;font-size:13px!important}
+@media(max-width:820px){.pbtns{justify-content:center;gap:6px}.pbtns button{padding:9px 11px!important;font-size:12.5px!important}.phint{text-align:center}}
+.pbtns button:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.pbtns button:disabled:after{content:" · segera";font-size:10px;font-weight:500}
 </style>
 </head>
 <body>
@@ -634,12 +654,14 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  <div class="center"><span class="eyebrow">Coba dunianya</span><h2>Satu adegan, <em>ganti sesukamu.</em></h2>
  <p class="sub">Klik tombolnya untuk coba cara kerjanya. Semua ini <b>sudah otomatis</b> di setiap animasi kamu nanti.</p></div>
  <div class="play">
-  <div class="pscreen" id="pscreen"><img id="pimgA" alt="Dunia Lunanima" src="media/play/cerah_k2_on.jpg"><img id="pimgB" alt=""><canvas id="prain"></canvas><div class="pnight"></div><span class="plabel" id="plabel">Kamera 2 · Cerah</span></div>
+  <div class="pscreen" id="pscreen"><video id="pvA" muted playsinline preload="auto"></video><video id="pvB" muted playsinline preload="auto"></video><div class="pfog"></div><canvas id="prain"></canvas><div class="pflash"></div><span class="plabel" id="plabel"></span><span class="pmove" id="pmove">🎥 kamera bergerak…</span></div>
   <div class="pctrl">
-   <div class="pgrp"><span>Kamera</span><div class="pbtns" data-k="cam"><button data-v="1">🎥 Kamera 1</button><button class="on" data-v="2">🎥 Kamera 2</button><button data-v="3">🚁 Kamera 3</button></div></div>
-   <div class="pgrp"><span>Cuaca</span><div class="pbtns" data-k="w"><button class="on" data-v="cerah">☀️ Cerah</button><button data-v="hujan">🌧️ Hujan</button><button data-v="malam">🌙 Malam</button></div></div>
-   <div class="pgrp"><span>Bayangan</span><div class="pbtns" data-k="sh"><button class="on" data-v="on">Nyala</button><button data-v="off">Mati</button></div></div>
-   <p class="phint">Coba matikan bayangan, lalu nyalakan lagi. Kelihatan kan bedanya? Detail kecil seperti ini yang bikin video kamu terasa mahal.</p>
+   <div class="pgrp"><span>📍 Lokasi</span><div class="pbtns" data-k="loc"><button class="on" data-v="kota">🏙️ Jalan kota</button><button data-v="kampung">🌴 Kampung</button></div></div>
+   <div class="pgrp"><span>🎥 Kamera</span><div class="pbtns" data-k="cam"><button data-v="1">Belakang</button><button class="on" data-v="2">Depan</button><button data-v="4">Wide</button><button data-v="3">Atas</button><button data-v="5">🚁 Drone</button><button data-v="o">🔄 Putar 360°</button></div></div>
+   <div class="pgrp"><span>🌧️ Efek</span><div class="pbtns multi" data-k="fx"><button class="on" data-v="hujan">🌧️ Hujan</button><button data-v="kabut">🌫️ Kabut</button><button data-v="petir">⚡ Petir</button></div></div>
+   <div class="pgrp"><span>🕒 Waktu</span><div class="pbtns" data-k="w"><button data-v="pagi">🌅 Pagi</button><button data-v="cerah">☀️ Siang</button><button data-v="sore">🌇 Sore</button><button class="on" data-v="malam">🌙 Malam</button></div></div>
+   <div class="pgrp"><span>🎨 Warna</span><div class="pbtns" data-k="col"><button data-v="nat">Natural</button><button class="on" data-v="sin">Sinematik</button><button data-v="cer">Cerah</button></div></div>
+   <p class="phint">Kamera pindah dengan halus, cuaca dan waktu berganti di adegan yang sama. Semua sudah diatur otomatis, kamu tinggal pilih.</p>
   </div>
  </div>
 </section>
@@ -845,23 +867,40 @@ const loop=()=>{clearInterval(timer);timer=setInterval(()=>go((cur+1)%panes.leng
 tabs.forEach((t,k)=>t.addEventListener('click',()=>{st.classList.add('man');clearInterval(timer);go(k)}));
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;if(!st.classList.contains('man'))loop();}}),{threshold:.3}).observe(st);
 })();
-/* playground */
-(()=>{const sc=document.getElementById('pscreen');if(!sc)return;const A=document.getElementById('pimgA'),B=document.getElementById('pimgB'),lab=document.getElementById('plabel');
-const st={cam:'2',w:'cerah',sh:'on'};let front=A,back=B;const NM={cerah:'Cerah',hujan:'Hujan',malam:'Malam'};
-const src=()=>`media/play/${st.w}_k${st.cam}_${st.sh}.jpg`;
-const pre=()=>{['1','2','3'].forEach(c=>['cerah','hujan','malam'].forEach(w=>['on','off'].forEach(h=>{const i=new Image();i.src=`media/play/${w}_k${c}_${h}.jpg`})))};
-let preloaded=false;
-const show=()=>{const u=src();back.onload=()=>{back.style.opacity=1;front.style.opacity=0;[front,back]=[back,front]};back.src=u;
- lab.textContent='Kamera '+st.cam+' · '+NM[st.w]+(st.sh==='off'?' · tanpa bayangan':'');sc.classList.toggle('rain',st.w==='hujan')};
-document.querySelectorAll('.pbtns').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));st[g.dataset.k]=b.dataset.v;if(!preloaded){preloaded=true;pre()}show()}));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!preloaded){preloaded=true;pre()}}),{rootMargin:'300px'}).observe(sc);
+/* playground v2: video jalur kamera */
+(()=>{const sc=document.getElementById('pscreen');if(!sc)return;const A=document.getElementById('pvA'),B=document.getElementById('pvB'),lab=document.getElementById('plabel');
+const FPS=12,T={'1':0,'2':14/FPS,'4':28/FPS,'3':42/FPS,'5':56/FPS},RING=['1','2','4','3','5'],LOOPEND=70/FPS,ORB0=70/FPS+.05,ORB1=130/FPS-.06;
+const NM={'1':'Belakang','2':'Depan','4':'Wide','3':'Atas','5':'Drone','o':'Putar 360°'},WN={pagi:'Pagi',cerah:'Siang',sore:'Sore',malam:'Malam'},LN={kota:'Jalan kota',kampung:'Kampung'};
+const AV={kota:['malam'],kampung:['malam']};
+const st={loc:'kota',cam:'2',w:'malam',col:'sin',fx:new Set(['hujan'])};let cur=A,oth=B,moving=false,target=null,raf=0;
+const url=()=>`media/play/${st.loc}_${st.w}.mp4`;
+const label=()=>{lab.textContent=LN[st.loc]+' · '+NM[st.cam]+' · '+WN[st.w]};
+const cls=()=>{sc.className='pscreen c-'+st.col+' w-'+st.w+[...st.fx].map(f=>' fx-'+f).join('')+(moving?' moving':'')};
+const settle=()=>{moving=false;cls()};
+const stopAt=t=>{cancelAnimationFrame(raf);const chk=()=>{if(cur.currentTime>=t-0.02||cur.ended){cur.pause();cur.playbackRate=1;try{cur.currentTime=t}catch(e){};settle()}else raf=requestAnimationFrame(chk)};raf=requestAnimationFrame(chk)};
+const orbit=()=>{cancelAnimationFrame(raf);const chk=()=>{if(st.cam!=='o')return;if(cur.currentTime>=ORB1||cur.ended){cur.currentTime=ORB0;cur.play().catch(()=>{})}raf=requestAnimationFrame(chk)};cur.playbackRate=1;cur.play().catch(()=>{});raf=requestAnimationFrame(chk)};
+const swap=(u,t,after)=>{oth.src=u;oth.load();const go=()=>{oth.removeEventListener('loadeddata',go);try{oth.currentTime=t}catch(e){}const fin=()=>{oth.removeEventListener('seeked',fin);oth.style.opacity=1;cur.style.opacity=0;cur.pause();[cur,oth]=[oth,cur];after&&after()};oth.addEventListener('seeked',fin)};oth.addEventListener('loadeddata',go)};
+const moveTo=c=>{cancelAnimationFrame(raf);if(c==='o'){if(cur.currentTime<ORB0-0.1||cur.currentTime>ORB1+0.1){swap(url(),ORB0,orbit)}else orbit();moving=false;cls();return}
+ const t=cur.currentTime;if(t>=ORB0-0.1){swap(url(),T[c],settle);return}
+ let from=RING.reduce((best,k)=>Math.abs(T[k]-t)<Math.abs(T[best]-t)?k:best,'1');let n=(RING.indexOf(c)-RING.indexOf(from)+5)%5;if(n===0){settle();return}
+ moving=true;cls();cur.playbackRate=Math.min(n,3);const end=T[c];
+ if(end<=t){const wrap=()=>{cancelAnimationFrame(raf);const chk=()=>{if(cur.currentTime>=LOOPEND-0.03||cur.ended){cur.currentTime=0;cur.play().catch(()=>{});stopAt(end)}else raf=requestAnimationFrame(chk)};raf=requestAnimationFrame(chk)};cur.play().catch(()=>{});wrap()}
+ else{cur.play().catch(()=>{});stopAt(end)}};
+const reload=()=>{const t=cur.currentTime||T[st.cam];swap(url(),st.cam==='o'?Math.max(t,ORB0):(moving?T[st.cam]:t),()=>{if(st.cam==='o')orbit();else settle()})};
+const avail=()=>{document.querySelectorAll('.pbtns[data-k="w"] button').forEach(b=>{b.disabled=!AV[st.loc].includes(b.dataset.v);b.title=b.disabled?'Segera':''})};
+document.querySelectorAll('#coba .pbtns').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=g.dataset.k,v=b.dataset.v;
+ if(k==='fx'){b.classList.toggle('on');st.fx.has(v)?st.fx.delete(v):st.fx.add(v);cls();return}
+ g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+ if(k==='cam'){st.cam=v;moveTo(v)}else if(k==='col'){st.col=v;cls()}else{st[k]=v;if(k==='loc'){avail();if(!AV[st.loc].includes(st.w)){st.w=AV[st.loc][0];document.querySelectorAll('.pbtns[data-k="w"] button').forEach(x=>x.classList.toggle('on',x.dataset.v===st.w))}}reload()}
+ label()}));
+let started=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;cur.src=url();cur.load();cur.addEventListener('loadeddata',()=>{try{cur.currentTime=T['2']}catch(x){}},{once:true})}}),{rootMargin:'400px'}).observe(sc);
+avail();label();cls();
+setInterval(()=>{if(st.fx.has('petir')){const f=sc.querySelector('.pflash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}},4200);
 const cv=document.getElementById('prain'),cx=cv.getContext('2d');let drops=[],W=0,H=0;
 const rs=()=>{const r=sc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=cv.width=r.width*d;H=cv.height=r.height*d;
- drops=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,l:(10+Math.random()*18)*d,v:(9+Math.random()*7)*d,a:.18+Math.random()*.3}))};
-rs();addEventListener('resize',rs);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tick=()=>{if(sc.classList.contains('rain')){cx.clearRect(0,0,W,H);cx.lineCap='round';
+ drops=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,l:(10+Math.random()*18)*d,v:(10+Math.random()*8)*d,a:.16+Math.random()*.3}))};
+rs();addEventListener('resize',rs);const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{if(st.fx.has('hujan')){cx.clearRect(0,0,W,H);cx.lineCap='round';
  for(const p of drops){cx.strokeStyle=`rgba(210,225,255,${p.a})`;cx.lineWidth=1.1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.l*.18,p.y+p.l);cx.stroke();
   if(!reduce){p.y+=p.v;p.x-=p.v*.18;if(p.y>H){p.y=-p.l;p.x=Math.random()*W*1.1}}}}
  requestAnimationFrame(tick)};tick();
