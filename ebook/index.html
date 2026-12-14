@@ -85,6 +85,15 @@ footer a{color:var(--gold)}
  .sbar.on{display:flex}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+.tz{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:860px;margin:0 auto}
+.tq{padding:16px 18px;border-radius:16px;background:#121a44aa;border:1px solid var(--line);position:relative;overflow:hidden}
+.tq b{display:block;font-size:15.5px;line-height:1.35}
+.tq span{display:inline-block;margin-top:8px;font-size:12px;color:var(--gold);background:#e8c46a12;border:1px solid #e8c46a33;padding:3px 10px;border-radius:999px}
+.vs2{display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:0 auto;overflow:hidden}
+.vs2>div{padding:22px 24px}.vs2>div+div{border-left:1px solid var(--line);background:#e8c46a08}
+.vs2 h3{font-size:16px;margin-bottom:10px}.vs2 ul{list-style:none}.vs2 li{font-size:14.5px;padding:5px 0;color:var(--muted)}
+.vs2 .bad li:before{content:"✕  ";color:var(--red);font-weight:800}.vs2 .good li:before{content:"✓  ";color:#4ade80;font-weight:800}.vs2 .good li{color:var(--cream)}
+@media(max-width:820px){.tz,.vs2{grid-template-columns:1fr}.vs2>div+div{border-left:0;border-top:1px solid var(--line)}.tq b{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -94,15 +103,36 @@ footer a{color:var(--gold)}
  <div class="hero">
   <div class="cov"><img src="img/sampul.jpg" alt="Sampul ebook Bikin Channel Animasi Faceless sampai FYP" width="864" height="1080"></div>
   <div>
-   <span class="eyebrow">Ebook praktis · 27 halaman</span>
-   <h1>Bikin channel animasi faceless <em>sampai FYP.</em></h1>
-   <p class="sub">9 langkah dari akun kecil yang jeblok sampai tembus FYP. Pakai data asli, bukan teori.</p>
-   <div class="jump"><b class="a">2,1K</b><i>→</i><b class="b">1,2 juta+</b><small>views · studi kasus satu akun animasi kecil</small></div>
-   <div class="buy"><a class="btn buylink" href="#">Ambil ebooknya</a><div class="price">Rp11.000<small>sekali bayar</small></div></div>
+   <span class="eyebrow">Ebook · Bikin channel animasi faceless sampai FYP</span>
+   <h1>Udah upload puluhan video, <em>views mentok di situ-situ aja?</em></h1>
+   <p class="sub">Satu akun animasi kecil pernah cuma dapat <b style="color:var(--red)">2,1K views</b>. Gaya animasinya sama, alatnya sama. Video berikutnya tembus <b style="color:var(--gold)">1 juta+</b>. Bedanya ada di 9 hal yang dibongkar di sini.</p>
+   
+   <div class="buy"><a class="btn buylink" href="#">Bongkar rahasianya</a><div class="price">Rp11.000<small>lebih murah dari segelas kopi</small></div></div>
    <div class="meta"><span>PDF, bisa dibaca di HP</span><span>Langsung bisa diunduh</span><span>Bayar pakai QRIS</span></div>
   </div>
  </div>
 </div>
+
+
+<section class="rv"><div class="wrap">
+ <span class="eyebrow" style="text-align:center">Yang dibongkar</span>
+ <h2>Pertanyaan yang bikin <em>channel kamu macet.</em></h2>
+ <div class="tz">
+  <div class="tq"><b>Kenapa video 89,6K views cuma dapat 4 follow?</b><span>🔒 Jawabannya di halaman 13</span></div>
+  <div class="tq"><b>1 pertanyaan yang diputusin jempol penonton dalam sekejap</b><span>🔒 Halaman 6</span></div>
+  <div class="tq"><b>5 rumus 3 detik pertama yang tinggal pakai</b><span>🔒 Halaman 9</span></div>
+  <div class="tq"><b>Topik yang bikin 10K+ orang nge-share</b><span>🔒 Halaman 12</span></div>
+  <div class="tq"><b>Jam posting saat followers paling aktif</b><span>🔒 Halaman 20</span></div>
+  <div class="tq"><b>8 kesalahan yang diam-diam nenggelemin video</b><span>🔒 Halaman 22</span></div>
+ </div>
+</div></section>
+
+<section class="rv" style="padding-top:10px"><div class="wrap">
+ <div class="vs2 box">
+  <div><h3>Kalau terus nebak-nebak</h3><ul class="bad"><li>Upload tiap hari, views tetap segitu</li><li>Penonton lewat, nggak ada yang follow</li><li>Capek bikin, nggak tahu salahnya di mana</li></ul></div>
+  <div><h3>Setelah baca ini</h3><ul class="good"><li>Tahu kenapa video kamu di-skip</li><li>Punya cara ubah penonton jadi follower</li><li>Punya rencana 30 hari, tinggal ikutin</li></ul></div>
+ </div>
+</div></section>
 
 <section class="rv"><div class="wrap">
  <span class="eyebrow" style="text-align:center">Hasilnya</span>
@@ -155,9 +185,10 @@ footer a{color:var(--gold)}
 
 <section class="rv"><div class="wrap">
  <div class="final box">
-  <h2>Mulai sekarang, <em>Rp11.000.</em></h2>
-  <p>Lebih murah dari segelas kopi. Bayar, unduh, langsung baca.</p>
-  <a class="btn buylink" href="#">Ambil ebooknya</a>
+  <h2>Video berikutnya bisa jadi <em>yang tembus.</em></h2>
+  <p>Harganya <b style="color:var(--cream)">Rp11.000</b>, lebih murah dari segelas kopi. Bayar, unduh, baca malam ini, praktikkan besok.</p>
+  <a class="btn buylink" href="#">Ambil ebooknya sekarang</a>
+  <div class="meta" style="justify-content:center"><span>PDF 27 halaman</span><span>Langsung bisa diunduh</span><span>Bayar pakai QRIS</span></div>
  </div>
 </div></section>
 
