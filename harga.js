@@ -14,7 +14,7 @@ var PAKET = {
 
 /* Ebook (lunanima.my.id/ebook) */
 var EBOOK = {
-  LINK_BELI:    "#",
+  LINK_BELI:    "https://lynk.id/lunamina/v2x3ldkd62xm",
   HARGA:        11000,
   HARGA_CORET:  25000,
   PROMO_SAMPAI: "2027-01-01T00:00:00+07:00"
