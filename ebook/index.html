@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ebook: Bikin Channel Animasi Faceless sampai FYP · Lunanima</title>
-<meta name="description" content="Dari 2,1K ke 1,2 juta+ views. Hook 3 detik, naskah, sampai rencana 30 hari. Pakai data asli. Rp11.000.">
+<meta name="description" content="Dari 2,1K ke 1,2 juta+ views. Hook 3 detik, naskah, sampai rencana 30 hari. Pakai data asli. Promo Rp11.000.">
 <meta property="og:title" content="Bikin Channel Animasi Faceless sampai FYP">
-<meta property="og:description" content="Dari 2,1K ke 1,2 juta+ views. 9 langkah, pakai data asli. Rp11.000.">
+<meta property="og:description" content="Dari 2,1K ke 1,2 juta+ views. 9 langkah, pakai data asli. Promo Rp11.000.">
 <meta property="og:image" content="https://lunanima.my.id/ebook/img/og.jpg">
 <meta name="theme-color" content="#0a1030">
 <link rel="icon" href="../media/favicon.png">
@@ -94,10 +94,15 @@ footer a{color:var(--gold)}
 .vs2 h3{font-size:16px;margin-bottom:10px}.vs2 ul{list-style:none}.vs2 li{font-size:14.5px;padding:5px 0;color:var(--muted)}
 .vs2 .bad li:before{content:"✕  ";color:var(--red);font-weight:800}.vs2 .good li:before{content:"✓  ";color:#4ade80;font-weight:800}.vs2 .good li{color:var(--cream)}
 @media(max-width:820px){.tz,.vs2{grid-template-columns:1fr}.vs2>div+div{border-left:0;border-top:1px solid var(--line)}.tq b{font-size:14.5px}}
+.price s{font-size:16px;font-weight:600;color:var(--muted);margin-right:8px;vertical-align:middle}
+.price .psave{font-style:normal;font-size:11px;font-weight:800;color:#1a1405;background:var(--gold);border-radius:999px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+.sbar s{color:var(--muted);font-weight:500;font-size:12px}
+.ecd{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px;border:1px solid #e8c46a40;border-radius:12px;background:#e8c46a0d;font-size:12.5px;color:var(--muted)}
+.ecd b{color:var(--gold);font-variant-numeric:tabular-nums;font-size:14px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="brand" href="/"><img src="../media/logo.png" alt=""><span>Lunanima</span></a><a class="btn sm buylink" href="#">Ambil · Rp11rb</a></div></nav>
+<nav><div class="wrap"><a class="brand" href="/"><img src="../media/logo.png" alt=""><span>Lunanima</span></a><a class="btn sm buylink" href="#">Ambil · <span class="pshort"></span></a></div></nav>
 
 <div class="wrap">
  <div class="hero">
@@ -107,7 +112,8 @@ footer a{color:var(--gold)}
    <h1>Udah upload puluhan video, <em>views mentok di situ-situ aja?</em></h1>
    <p class="sub">Satu akun animasi kecil pernah cuma dapat <b style="color:var(--red)">2,1K views</b>. Gaya animasinya sama, alatnya sama. Video berikutnya tembus <b style="color:var(--gold)">1 juta+</b>. Bedanya ada di 9 hal yang dibongkar di sini.</p>
    
-   <div class="buy"><a class="btn buylink" href="#">Bongkar rahasianya</a><div class="price">Rp11.000<small>lebih murah dari segelas kopi</small></div></div>
+   <div class="buy"><a class="btn buylink" href="#">Bongkar rahasianya</a><div class="price"><s class="pc"></s><span class="pnow"></span><i class="psave"></i><small>lebih murah dari segelas kopi</small></div></div>
+   <div class="ecd" id="ecd"><span>Harga promo berakhir dalam</span><b id="ecd-t">0 hari 00:00:00</b></div>
    <div class="meta"><span>PDF, bisa dibaca di HP</span><span>Langsung bisa diunduh</span><span>Bayar pakai QRIS</span></div>
   </div>
  </div>
@@ -186,7 +192,7 @@ footer a{color:var(--gold)}
 <section class="rv"><div class="wrap">
  <div class="final box">
   <h2>Video berikutnya bisa jadi <em>yang tembus.</em></h2>
-  <p>Harganya <b style="color:var(--cream)">Rp11.000</b>, lebih murah dari segelas kopi. Bayar, unduh, baca malam ini, praktikkan besok.</p>
+  <p><span id="ecl"></span> Bayar, unduh, baca malam ini, praktikkan besok.</p>
   <a class="btn buylink" href="#">Ambil ebooknya sekarang</a>
   <div class="meta" style="justify-content:center"><span>PDF 27 halaman</span><span>Langsung bisa diunduh</span><span>Bayar pakai QRIS</span></div>
  </div>
@@ -194,9 +200,25 @@ footer a{color:var(--gold)}
 
 <footer>© 2026 Lunanima.id · <a href="/">Lihat paket animasi Lunanima</a></footer>
 
-<div class="sbar" id="sbar"><div><b>Ebook FYP · Rp11.000</b><small>PDF · langsung unduh</small></div><a class="btn sm buylink" href="#">Ambil</a></div>
+<div class="sbar" id="sbar"><div><b>Ebook FYP · <s class="pc"></s> <span class="pnow"></span></b><small>PDF · langsung unduh</small></div><a class="btn sm buylink" href="#">Ambil</a></div>
 
 <script>
+const HARGA       = 11000;   // harga promo
+const HARGA_CORET = 25000;   // harga normal (dicoret selama promo)
+const PROMO_SAMPAI= "2027-01-01T00:00:00+07:00"; // promo habis (WIB); setelah ini harga otomatis jadi normal
+(function(){
+const rp=n=>"Rp"+n.toLocaleString('id-ID'),END=new Date(PROMO_SAMPAI).getTime();
+function paint(){const promo=Date.now()<END,NOW=promo?HARGA:HARGA_CORET;
+ document.querySelectorAll('.pnow').forEach(e=>e.textContent=rp(NOW));
+ document.querySelectorAll('.pc').forEach(e=>e.textContent=promo?rp(HARGA_CORET):'');
+ document.querySelectorAll('.psave').forEach(e=>{e.textContent=promo?"Hemat "+Math.round((1-HARGA/HARGA_CORET)*100)+"%":"";e.style.display=promo?'':'none'});
+ document.querySelectorAll('.pshort').forEach(e=>e.textContent=rp(NOW).replace('.000','rb'));
+ document.getElementById('ecl').innerHTML=promo?'Harganya cuma <b style="color:var(--cream)">'+rp(HARGA)+'</b> sampai 31 Desember, lebih murah dari segelas kopi.':'Harganya <b style="color:var(--cream)">'+rp(NOW)+'</b>, lebih murah dari segelas kopi.';
+ const cd=document.getElementById('ecd');if(!promo){cd.style.display='none';return false}
+ const t=Math.max(0,Math.floor((END-Date.now())/1000)),z=n=>String(n).padStart(2,'0');
+ document.getElementById('ecd-t').textContent=Math.floor(t/86400)+' hari '+z(Math.floor(t%86400/3600))+':'+z(Math.floor(t%3600/60))+':'+z(t%60);return true}
+if(paint()){const iv=setInterval(()=>{if(!paint())clearInterval(iv)},1000)}
+})();
 const BUY_LINK = "#"; // ganti dengan link Lynk.id ebook
 document.querySelectorAll('.buylink').forEach(a=>{a.href=BUY_LINK;if(BUY_LINK!=="#"){a.target="_blank";a.rel="noopener"}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
