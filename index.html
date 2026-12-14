@@ -98,6 +98,18 @@ section{padding:90px 0}
 .demo .phone.done .wait{opacity:0}
 .demo .stage{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
 @media(max-width:900px){.demo{grid-template-columns:1fr}.win{min-height:0}}
+.vs{max-width:760px;margin:0 auto 34px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);text-align:left}
+.vs-head,.vs-row{display:grid;grid-template-columns:1fr 1fr}
+.vs-head span{padding:14px 18px;font-weight:700;font-size:14px}
+.vs-head span:first-child{color:#f0b8bd;background:#e0707a14}
+.vs-head span:last-child{color:var(--gold);background:#e8c46a14}
+.vs-row{border-top:1px solid var(--line)}
+.vs-row span{padding:12px 18px;font-size:14px}
+.vs-row .no{color:#c9a3a7}
+.vs-row .yes{color:var(--cream);font-weight:600;background:#e8c46a08}
+.rv .vs-row{opacity:0;transform:translateX(-10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.rv.in .vs-row{opacity:1;transform:none}
+@media(max-width:600px){.vs-row span,.vs-head span{padding:11px 12px;font-size:13px}}
 /* cocok */
 .fit{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 .fit .c{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 26px;transition:transform .5s var(--ease),border-color .5s,box-shadow .5s}
@@ -313,16 +325,25 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 <section class="rv">
  <div class="pain">
   <span class="eyebrow">Pernah ngerasain ini?</span>
-  <h2>Udah ratusan kali nyuruh AI, <em>hasilnya tetap zonk?</em></h2>
+  <h2>Udah berjam-jam bikin animasi, <em>hasilnya tetap bikin kecewa?</em></h2>
   <div class="bubbles">
-   <span class="bub">"Kok mukanya berubah lagi..."</span>
-   <span class="bub">"Tangannya kenapa jadi enam?"</span>
-   <span class="bub">"Revisi ke-27, masih aneh."</span>
    <span class="bub">"Limit habis, video belum jadi."</span>
-   <span class="bub">"Udah 3 jam, cuma dapat 5 detik."</span>
+   <span class="bub">"Revisi ke-27, masih aneh."</span>
+  </div>
+  <div class="vs">
+   <div class="vs-head"><span>😮‍💨 Biasanya</span><span>🌙 Di Lunanima</span></div>
+   <div class="vs-row"><span class="no">✕ Bingung nulis prompt-nya gimana</span><span class="yes">✓ Cukup ketik 1 ide</span></div>
+   <div class="vs-row"><span class="no">✕ Kameranya nggak ngikutin cerita</span><span class="yes">✓ Kamera ikut naskah</span></div>
+   <div class="vs-row"><span class="no">✕ Kamera nempel terus di muka</span><span class="yes">✓ Sudut berganti: dari atas, belakang, mata tokoh</span></div>
+   <div class="vs-row"><span class="no">✕ Bangunannya aneh, banyak bug</span><span class="yes">✓ Bangunan rapi, dicek otomatis</span></div>
+   <div class="vs-row"><span class="no">✕ Latarnya kosong melompong</span><span class="yes">✓ Dunia penuh detail</span></div>
+   <div class="vs-row"><span class="no">✕ Rumahnya kembar semua</span><span class="yes">✓ Tiap rumah beda</span></div>
+   <div class="vs-row"><span class="no">✕ Karakternya nggak jelas</span><span class="yes">✓ Karakter khas & konsisten</span></div>
+   <div class="vs-row"><span class="no">✕ Warnanya pucat, cuaca nggak hidup</span><span class="yes">✓ Warna kaya, hujan & cahaya hidup</span></div>
+   <div class="vs-row"><span class="no">✕ Ekspresinya datar</span><span class="yes">✓ Ekspresi pas dengan cerita</span></div>
   </div>
   <div class="turn">Masalahnya bukan di kamu. <em>Kamu mulai dari nol.</em></div>
-  <p class="after">Di Lunanima, dunia, karakter, kamera, dan warnanya sudah jadi dan sudah dites di ratusan adegan. Jadi dari video pertama, hasilnya langsung rapi.</p>
+  <p class="after">Di Lunanima semuanya sudah jadi dan sudah dites di ratusan adegan. Jadi dari video pertama, hasilnya langsung rapi.</p>
  </div>
 </section>
 
@@ -527,6 +548,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   io.unobserve(el);}),{threshold:.12});
 document.querySelectorAll('.fit .c').forEach((c,i)=>c.style.transitionDelay=(i*0.08)+'s');
 document.querySelectorAll('.lbox').forEach(b=>b.querySelectorAll('.flow span').forEach((c,i)=>c.style.transitionDelay=(0.2+i*0.18)+'s'));
+document.querySelectorAll('.vs-row').forEach((c,i)=>c.style.transitionDelay=(0.3+i*0.07)+'s');
 document.querySelectorAll('.bub').forEach((c,i)=>c.style.transitionDelay=(0.15+i*0.12)+'s');
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* video looping fitur: main hanya saat terlihat */
