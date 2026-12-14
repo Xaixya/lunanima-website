@@ -153,6 +153,14 @@ section{padding:90px 0}
 .good .bar i{background:linear-gradient(90deg,#f3d88c,var(--gold2))}
 .total{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:600}
 .note{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow span{font-size:14px;background:#ffffff0b;border:1px solid var(--line);padding:7px 12px;border-radius:12px;position:relative}
+.flow span:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:#ffffff40;font-size:12px}
+.flow span{margin-right:6px}
+.flow .bad{background:#e0707a22;border-color:#e0707a66;color:#f3b6bb;font-weight:700}
+.flow .ok{background:#e8c46a26;border-color:#e8c46a88;color:var(--gold);font-weight:700}
+.rv .flow span{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.rv.in .flow span{opacity:1;transform:none}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;position:relative}
@@ -326,24 +334,16 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:50px 0 60px}
  <div class="limit">
   <div class="lbox">
    <h3>😮‍💨 Bikin dari nol</h3>
-   <div class="row"><span>Nulis kode dunia</span><div class="bar"><i data-w="95"></i></div></div>
-   <div class="row"><span>Bikin karakter</span><div class="bar"><i data-w="85"></i></div></div>
-   <div class="row"><span>Revisi bolak-balik</span><div class="bar"><i data-w="90"></i></div></div>
-   <div class="row"><span>Cek gambar render</span><div class="bar"><i data-w="70"></i></div></div>
-   <div class="row"><span>Render video</span><div class="bar"><i data-w="4"></i></div></div>
-   <div class="total">Limit cepat habis, video belum tentu jadi.</div>
+   <div class="flow"><span>✍️ Nulis kode dunia</span><span>🧍 Bikin karakter</span><span>🔁 Revisi</span><span>🔁 Revisi lagi</span><span>🔍 Cek gambar</span><span>🔁 Revisi lagi...</span><span class="end bad">🪫 Limit habis</span></div>
+   <div class="total">Claude sibuk mikir dan nulis dari awal, setiap kali.</div>
   </div>
   <div class="lbox good">
    <h3>🌙 Pakai Lunanima</h3>
-   <div class="row"><span>Dunia (sudah jadi)</span><div class="bar"><i data-w="4"></i></div></div>
-   <div class="row"><span>Karakter (sudah jadi)</span><div class="bar"><i data-w="4"></i></div></div>
-   <div class="row"><span>Susun rencana shot</span><div class="bar"><i data-w="25"></i></div></div>
-   <div class="row"><span>Cek otomatis</span><div class="bar"><i data-w="4"></i></div></div>
-   <div class="row"><span>Render video</span><div class="bar"><i data-w="4"></i></div></div>
-   <div class="total">Claude cuma menyusun, komputer yang kerja.</div>
+   <div class="flow"><span>💡 Kirim ide</span><span>🧩 Claude merakit</span><span>✅ Cek otomatis</span><span class="end ok">🎬 Video jadi</span></div>
+   <div class="total">Dunia, karakter, dan kamera sudah jadi. Claude cuma menyusun, komputer yang kerja.</div>
   </div>
  </div>
- <p class="note">Ibarat masak: bahan dan bumbunya sudah kami siapkan, Claude tinggal menata di piring. Grafik hanya ilustrasi.</p>
+ <p class="note">Ibarat masak: bahan dan bumbunya sudah kami siapkan, Claude tinggal menata di piring.</p>
 </section>
 
 <section class="rv">
@@ -450,6 +450,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   setTimeout(()=>el.querySelectorAll('.fit .c').forEach(c=>c.style.transitionDelay='0s'),1600);
   io.unobserve(el);}),{threshold:.12});
 document.querySelectorAll('.fit .c').forEach((c,i)=>c.style.transitionDelay=(i*0.08)+'s');
+document.querySelectorAll('.lbox').forEach(b=>b.querySelectorAll('.flow span').forEach((c,i)=>c.style.transitionDelay=(0.2+i*0.18)+'s'));
 document.querySelectorAll('.bub').forEach((c,i)=>c.style.transitionDelay=(0.15+i*0.12)+'s');
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* video looping fitur: main hanya saat terlihat */
