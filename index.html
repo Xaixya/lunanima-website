@@ -353,7 +353,13 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 .s3x{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px;border-radius:14px;background:rgba(242,201,107,.07);border:1px solid rgba(242,201,107,.22)}
-.s3x img{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.45);flex:none;transform:rotate(-3deg)}
+.fan{position:relative;width:112px;height:120px;flex:none}
+.fan img{position:absolute;top:6px;width:62px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.5);border:1px solid #ffffff22;transition:transform .4s var(--ease)}
+.fan img:nth-child(1){left:0;transform:rotate(-10deg);filter:brightness(.8)}
+.fan img:nth-child(3){right:0;transform:rotate(10deg);filter:brightness(.8)}
+.fan img:nth-child(2){left:25px;top:0;z-index:2;width:64px}
+.s3x:hover .fan img:nth-child(1){transform:rotate(-16deg) translateX(-4px)}.s3x:hover .fan img:nth-child(3){transform:rotate(16deg) translateX(4px)}
+.vstats .l b.g3{color:#f2c96b;white-space:nowrap}
 .s3x p{margin:0;font-size:13.5px;line-height:1.5}.s3x b{color:#f2c96b}
 .tri{display:flex;flex-direction:column;gap:5px;margin-top:4px}.tri i{font-style:normal}.tri em{font-style:normal;color:#f2c96b;font-weight:600}
 .pay{margin-top:14px;text-align:center}.payb{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
@@ -420,9 +426,9 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  <div class="center"><span class="eyebrow">Hasil nyata</span><h2>Ditonton <em>lebih dari 1 juta kali</em> dalam 30 hari.</h2>
  <p class="sub">Semua dari video yang dibuat dengan sistem yang sama persis dengan yang kamu beli.</p></div>
  <div class="viral">
-  <div class="win2 tall"><div class="wbar"><i></i><i></i><i></i><span>Instagram Insights · video</span></div><img src="media/insights_reel.jpg" alt="Insights video 569.433 tayangan"><span class="vbadge">🔥 Video paling viral</span></div>
+  <div class="win2 tall"><div class="wbar"><i></i><i></i><i></i><span>Instagram Insights · video</span></div><img src="media/insights_reel.jpg" alt="Insights video 569.433 tayangan"><span class="vbadge">🔥 Baru 3 hari tayang</span></div>
   <div class="vstats">
-   <div class="big"><div class="n" data-count="569433">0</div><div class="l">tayangan dari <b>satu video</b></div></div>
+   <div class="big"><div class="n" data-count="569433">0</div><div class="l">tayangan dari <b>satu video</b>, cuma dalam <b class="g3">3 hari</b></div></div>
    <div class="mini">
     <div><span class="n" data-count="27300" data-plus="1">0</span><small>❤️ suka</small></div>
     <div><span class="n" data-count="3300" data-plus="1">0</span><small>📤 dibagikan</small></div>
@@ -536,7 +542,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  <div class="steps" style="margin-top:56px">
   <div class="step lux"><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel satu pesan pembuka yang sudah kami siapkan. Cukup sekali.</p></div>
   <div class="step lux"><h3>Ketik 1 ide</h3><p>Claude langsung bikinin naskah dengan pembuka 3 detik yang bikin penasaran. Kamu tinggal bikin suaranya (rekam sendiri atau pakai pengisi suara AI).</p></div>
-  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, videonya langsung jadi. Pas buat TikTok, Reels, dan Shorts.</p><div class="s3x"><img src="media/sampul.jpg" alt="Contoh sampul Lunanima"><p><b>Plus sampul clickbait</b> yang bikin orang berhenti scroll, judul, dan hashtag yang lagi tren. Tenang aja, Claude yang riset sendiri di TikTok, IG, dan YouTube, disesuaikan sama naskah kamu.</p></div></div>
+  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, videonya langsung jadi. Pas buat TikTok, Reels, dan Shorts.</p><div class="s3x"><div class="fan"><img src="media/sampul_s2.jpg" alt=""><img src="media/sampul_s1.jpg" alt="Contoh sampul Lunanima"><img src="media/sampul_s3.jpg" alt=""></div><p><b>Plus sampul clickbait</b> yang bikin orang berhenti scroll, judul, dan hashtag yang lagi tren. Tenang aja, Claude yang riset sendiri di TikTok, IG, dan YouTube, disesuaikan sama naskah kamu.</p></div></div>
  </div>
 </section>
 
@@ -595,7 +601,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 
 <footer>
  <div class="fbrand"><img src="media/logo.png" alt=""><span>Lunanima</span></div>
- <div class="fcopy">© 2026 Lunanima.id <span class="fnote">· Karya independen, bukan produk resmi Claude</span></div>
+ <div class="fcopy">© 2026 Lunanima.id</div>
 </footer>
 <div class="sbar" id="sbar"><div class="sbt"><img src="media/logo.png" alt=""><span><b>Lunanima</b> · <s class="sbc"></s> <span class="sticky-price"></span></span></div><a class="btn buy sm" href="#">Ambil</a></div>
 
