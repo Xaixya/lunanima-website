@@ -557,7 +557,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
   </div>
   <div class="trust"><span>✓ Bayar pakai QRIS</span><span>✓ Langsung bisa diunduh</span><span>✓ Akses & update seumur hidup</span><span>✓ Bukan video AI</span></div>
  </div>
- <div class="phone"><div class="glow"></div><video src="media/reel.mp4" poster="media/reel.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+ <div class="phone"><div class="glow"></div><video id="heroV" src="media/reel.mp4?v=2" poster="media/reel.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video></div>
 </header>
 
 <section class="rv">
@@ -946,6 +946,12 @@ let sy=0;const draw=t=>{x.clearRect(0,0,W,H);for(const s of S){const a=red?.5:.2
 init();addEventListener('resize',init);requestAnimationFrame(draw);
 const m=document.createElement('div');m.id='moonbg';m.innerHTML='<svg viewBox="0 0 100 100"><defs><radialGradient id="mg" cx="40%" cy="40%"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#e8c46a"/></radialGradient><filter id="mb"><feGaussianBlur stdDeviation="3"/></filter></defs><circle cx="50" cy="50" r="40" fill="#e8c46a" opacity=".35" filter="url(#mb)"/><path d="M50 10a40 40 0 1 0 0 80a30 32 0 1 1 0-80z" fill="url(#mg)"/></svg>';document.body.prepend(m);
 const mv=()=>{sy=scrollY;const h=document.documentElement.scrollHeight-innerHeight||1,f=scrollY/h;if(!red)m.style.transform=`translate(${-f*40}px,${f*55}vh) rotate(${f*-25}deg)`};addEventListener('scroll',()=>requestAnimationFrame(mv),{passive:true});mv();})();
+</script>
+<script>
+(function(){const v=document.getElementById('heroV');if(!v)return;v.muted=true;
+const go=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+go();v.addEventListener('loadeddata',go);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go();});
+['touchstart','scroll','click'].forEach(e=>window.addEventListener(e,()=>{if(v.paused)go();},{passive:true}));})();
 </script>
 </body>
 </html>
