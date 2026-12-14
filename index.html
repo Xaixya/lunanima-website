@@ -61,6 +61,19 @@ h2{font-size:clamp(26px,3.5vw,36px);text-align:center;margin-bottom:10px}
 .faq details{background:#111a3e;border:1px solid #ffffff14;border-radius:14px;padding:16px 20px;margin-bottom:12px}
 .faq summary{cursor:pointer;font-weight:600}
 .faq p{color:var(--muted);margin-top:10px}
+.limit{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px;margin:0 auto}
+.lbox{background:#111a3e;border:1px solid #ffffff14;border-radius:18px;padding:22px}
+.lbox.good{border-color:#e8c46a66;background:linear-gradient(180deg,#1d2860,#121a40)}
+.lbox h3{font-size:17px;margin-bottom:14px}
+.lbox.good h3{color:var(--gold)}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px;color:var(--muted)}
+.row span{flex:0 0 120px}
+.bar{flex:1;height:10px;border-radius:99px;background:#ffffff10;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:#e0707a}
+.good .bar i{background:linear-gradient(90deg,#f3d88c,#d4a944)}
+.total{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff14;font-weight:600}
+.note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
+@media(max-width:800px){.limit{grid-template-columns:1fr}.row span{flex-basis:105px}}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;border-top:1px solid #ffffff12}
 .sticky-buy{display:none}
 @media(max-width:800px){
@@ -112,6 +125,32 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;b
   <div class="card"><div class="ic">2️⃣</div><h3>Kirim naskah + suara</h3><p>Kirim naskah dan file mp3 kamu, atau minta Claude bikinin ide dan naskahnya.</p></div>
   <div class="card"><div class="ic">3️⃣</div><h3>Video jadi</h3><p>Claude merakit shot dari dunia dan karakter siap pakai, lalu merender videonya. Kamu tinggal upload.</p></div>
  </div>
+</section>
+
+<section>
+ <h2>Kenapa limit Claude nggak cepat habis?</h2>
+ <p class="sub">Yang bikin limit habis itu bukan render-nya, tapi Claude yang harus mikir dan nulis banyak.</p>
+ <div class="limit">
+  <div class="lbox">
+   <h3>😮‍💨 Bikin dari nol</h3>
+   <div class="row"><span>Nulis kode dunia</span><div class="bar"><i style="width:95%"></i></div></div>
+   <div class="row"><span>Bikin karakter</span><div class="bar"><i style="width:85%"></i></div></div>
+   <div class="row"><span>Revisi bolak-balik</span><div class="bar"><i style="width:90%"></i></div></div>
+   <div class="row"><span>Cek gambar render</span><div class="bar"><i style="width:70%"></i></div></div>
+   <div class="row"><span>Render video</span><div class="bar"><i style="width:4%"></i></div></div>
+   <div class="total">Limit cepat habis, video belum tentu jadi.</div>
+  </div>
+  <div class="lbox good">
+   <h3>🌙 Pakai Lunanima</h3>
+   <div class="row"><span>Dunia (sudah jadi)</span><div class="bar"><i style="width:4%"></i></div></div>
+   <div class="row"><span>Karakter (sudah jadi)</span><div class="bar"><i style="width:4%"></i></div></div>
+   <div class="row"><span>Susun rencana shot</span><div class="bar"><i style="width:25%"></i></div></div>
+   <div class="row"><span>Cek otomatis</span><div class="bar"><i style="width:4%"></i></div></div>
+   <div class="row"><span>Render video</span><div class="bar"><i style="width:4%"></i></div></div>
+   <div class="total">Dunia, karakter, dan kamera sudah jadi. Claude cuma menyusun, komputer yang kerja.</div>
+  </div>
+ </div>
+ <p class="note">Ibarat masak: kami sudah siapkan semua bahan dan bumbunya, Claude tinggal menata di piring. Grafik hanya ilustrasi.</p>
 </section>
 
 <section id="contoh">
