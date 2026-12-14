@@ -543,11 +543,11 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 
 <section class="rv" id="coba">
  <div class="center"><span class="eyebrow">Coba dunianya</span><h2>Satu adegan, <em>ganti sesukamu.</em></h2>
- <p class="sub">Tap tombolnya. Ini dunia 3D asli dari Lunanima, bukan gambar AI.</p></div>
+ <p class="sub">Klik tombolnya untuk coba cara kerjanya. Semua ini <b>sudah otomatis</b> di setiap animasi kamu nanti.</p></div>
  <div class="play">
-  <div class="pscreen" id="pscreen"><img id="pimgA" alt="Dunia Lunanima" src="media/play/cerah_k1_on.jpg"><img id="pimgB" alt=""><canvas id="prain"></canvas><div class="pnight"></div><span class="plabel" id="plabel">Kamera 1 · Cerah</span></div>
+  <div class="pscreen" id="pscreen"><img id="pimgA" alt="Dunia Lunanima" src="media/play/cerah_k2_on.jpg"><img id="pimgB" alt=""><canvas id="prain"></canvas><div class="pnight"></div><span class="plabel" id="plabel">Kamera 2 · Cerah</span></div>
   <div class="pctrl">
-   <div class="pgrp"><span>Kamera</span><div class="pbtns" data-k="cam"><button class="on" data-v="1">🎥 Kamera 1</button><button data-v="2">🎥 Kamera 2</button><button data-v="3">🚁 Kamera 3</button></div></div>
+   <div class="pgrp"><span>Kamera</span><div class="pbtns" data-k="cam"><button data-v="1">🎥 Kamera 1</button><button class="on" data-v="2">🎥 Kamera 2</button><button data-v="3">🚁 Kamera 3</button></div></div>
    <div class="pgrp"><span>Cuaca</span><div class="pbtns" data-k="w"><button class="on" data-v="cerah">☀️ Cerah</button><button data-v="hujan">🌧️ Hujan</button><button data-v="malam">🌙 Malam</button></div></div>
    <div class="pgrp"><span>Bayangan</span><div class="pbtns" data-k="sh"><button class="on" data-v="on">Nyala</button><button data-v="off">Mati</button></div></div>
    <p class="phint">Coba matikan bayangan, lalu nyalakan lagi. Kelihatan kan bedanya? Detail kecil seperti ini yang bikin video kamu terasa mahal.</p>
@@ -779,7 +779,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=tru
 })();
 /* playground */
 (()=>{const sc=document.getElementById('pscreen');if(!sc)return;const A=document.getElementById('pimgA'),B=document.getElementById('pimgB'),lab=document.getElementById('plabel');
-const st={cam:'1',w:'cerah',sh:'on'};let front=A,back=B;const NM={cerah:'Cerah',hujan:'Hujan',malam:'Malam'};
+const st={cam:'2',w:'cerah',sh:'on'};let front=A,back=B;const NM={cerah:'Cerah',hujan:'Hujan',malam:'Malam'};
 const src=()=>`media/play/${st.w}_k${st.cam}_${st.sh}.jpg`;
 const pre=()=>{['1','2','3'].forEach(c=>['cerah','hujan','malam'].forEach(w=>['on','off'].forEach(h=>{const i=new Image();i.src=`media/play/${w}_k${c}_${h}.jpg`})))};
 let preloaded=false;
