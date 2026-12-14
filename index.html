@@ -214,7 +214,12 @@ section{padding:90px 0}
 .closing p{color:#c8cdea;font-size:18px;max-width:560px;margin:16px auto 30px}
 .closing .cta-col{display:flex;flex-direction:column;gap:12px;align-items:center}
 .closing .btn{min-width:min(360px,100%)}
-footer{text-align:center;color:#7f88b0;font-size:13px;padding:50px 0 60px}
+footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 64px}
+.fbrand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.fbrand img{width:26px;height:26px;border-radius:50%}
+.fbrand span{font-family:"Great Vibes",cursive;font-size:24px;color:var(--gold)}
+.fcopy{letter-spacing:.06em;color:#a3abcf}
+.fnote{margin-top:8px;font-size:11px;color:#5f6890;letter-spacing:.02em}
 .sticky-buy{display:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -430,7 +435,11 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:50px 0 60px}
 </div>
 </div>
 
-<footer>© 2026 Lunanima.id · Seluruh hak cipta dilindungi<br>Claude adalah produk Anthropic. Lunanima adalah produk independen.</footer>
+<footer>
+ <div class="fbrand"><img src="media/logo.png" alt=""><span>Lunanima</span></div>
+ <div class="fcopy">© 2026 Lunanima.id</div>
+ <div class="fnote">Lunanima tidak berafiliasi dengan Anthropic. Claude adalah merek Anthropic.</div>
+</footer>
 <a class="btn buy sticky-buy" href="#">Ambil Lunanima · <span class="sticky-price"></span></a>
 
 <script>
