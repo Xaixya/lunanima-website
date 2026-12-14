@@ -126,6 +126,25 @@ section{padding:90px 0}
 .sparkl{font-size:13px;color:var(--muted);margin-top:6px}
 .sparkl b{color:var(--gold)}
 @media(max-width:900px){.viral{grid-template-columns:1fr;text-align:center}.vcover{width:200px;margin:0 auto}.mini{grid-template-columns:repeat(2,1fr)}}
+/* galeri */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.gv{transition:transform .6s var(--ease)}
+.gv:hover{transform:translateY(-8px)}
+.gframe{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;border:1px solid #ffffff1f;box-shadow:0 24px 60px #000a;transition:box-shadow .6s var(--ease),border-color .6s}
+.gv:hover .gframe{border-color:#e8c46a88;box-shadow:0 30px 80px #000c,0 0 60px #e8c46a26}
+.gframe video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01);transition:transform 1.2s var(--ease)}
+.gv:hover .gframe video{transform:scale(1.05)}
+.gframe:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,#0a1030aa);pointer-events:none}
+.snd{position:absolute;right:12px;bottom:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff40;background:#0a1030a6;backdrop-filter:blur(8px);font-size:17px;cursor:pointer;transition:transform .3s var(--ease),background .3s}
+.snd:hover{transform:scale(1.1)}
+.snd.on{background:linear-gradient(135deg,#f6dd92,var(--gold2))}
+.gcap{margin-top:12px}
+.gcap b{display:block;font-size:16px}
+.gcap small{color:var(--muted);font-size:13px}
+.rv .gv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in .gv{opacity:1;transform:none}
+.rv.in .gv:hover{transform:translateY(-8px)}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr);gap:14px}.gframe{border-radius:18px}.snd{width:36px;height:36px;font-size:15px;right:8px;bottom:8px}}
 /* carousel */
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 20px 20px;margin:0 -20px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -331,18 +350,16 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 64px}
 
 <section id="contoh" class="rv">
  <div class="center"><span class="eyebrow">Nyalakan suaranya</span><h2>Satu standar. <em>Kualitas sinematik.</em></h2>
- <p class="sub">Bukan puluhan gaya yang setengah jadi. Kami fokus ke satu gaya dan menggarapnya serius. Ketuk untuk memutar.</p></div>
- <div class="rail" id="rail">
-  <div class="vid"><div class="phone"><video src="media/c1.mp4" poster="media/c1.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Kota yang terbakar<small>Seri zombie</small></div></div>
-  <div class="vid"><div class="phone"><video src="media/c3.mp4" poster="media/c3.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">London, 1888<small>Misteri sejarah</small></div></div>
-  <div class="vid"><div class="phone"><video src="media/c2.mp4" poster="media/c2.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Malam hujan, dikepung<small>Seri zombie · versi English</small></div></div>
-  <div class="vid"><div class="phone"><video src="media/c4.mp4" poster="media/c4.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Rahasia trik sendok<small>Fakta unik</small></div></div>
-  <div class="vid"><div class="phone"><video src="media/c5.mp4" poster="media/c5.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Surat dari penjara<small>Komedi keluarga · FYP</small></div></div>
-  <div class="vid"><div class="phone"><video src="media/c6.mp4" poster="media/c6.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Kucing lawan anjing zombie<small>Seri zombie</small></div></div>
-  <div class="vid"><div class="phone"><video src="media/c7.mp4" poster="media/c7.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Penyelamat bermotor<small>Seri zombie · versi English</small></div></div>
-  <div class="vid"><div class="phone"><video src="media/c8.mp4" poster="media/c8.jpg" playsinline preload="none"></video></div><div class="play"><span>▶</span></div><div class="cap">Kenapa mabuk di mobil?<small>Sains sehari-hari</small></div></div>
+ <p class="sub">Bukan puluhan gaya yang setengah jadi. Kami fokus ke satu gaya dan menggarapnya serius.</p></div>
+ <div class="gal">
+  <div class="gv"><div class="gframe"><video src="media/b1.mp4" poster="media/b1.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Dikepung di malam hujan</b><small>Seri zombie</small></div></div>
+  <div class="gv"><div class="gframe"><video src="media/b3.mp4" poster="media/b3.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>London berkabut, 1888</b><small>Misteri sejarah</small></div></div>
+  <div class="gv"><div class="gframe"><video src="media/b5.mp4" poster="media/b5.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Isi otak saat mabuk</b><small>Video 569rb tayangan</small></div></div>
+  <div class="gv"><div class="gframe"><video src="media/b2.mp4" poster="media/b2.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Jalan menuju kota terbakar</b><small>Seri zombie</small></div></div>
+  <div class="gv"><div class="gframe"><video src="media/b4.mp4" poster="media/b4.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Kucing kecil vs anjing zombie</b><small>Seri zombie</small></div></div>
+  <div class="gv"><div class="gframe"><video src="media/b6.mp4" poster="media/b6.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Kota panik dari udara</b><small>Seri zombie</small></div></div>
  </div>
- <p class="hint">← geser untuk lihat semua →</p>
+ <p class="hint">Ketuk 🔇 untuk menyalakan suara</p>
 </section>
 
 <section class="rv">
@@ -505,12 +522,13 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* video looping fitur: main hanya saat terlihat */
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
 document.querySelectorAll('.lazyloop').forEach(v=>vo.observe(v));
-/* carousel: ketuk untuk putar dengan suara, satu per satu */
-document.querySelectorAll('.vid').forEach(card=>{const v=card.querySelector('video');
-  card.addEventListener('click',()=>{const on=!v.paused;
-    document.querySelectorAll('.vid video').forEach(o=>{o.pause();o.closest('.vid').classList.remove('playing')});
-    if(!on){v.muted=false;v.currentTime=v.ended?0:v.currentTime;v.play();card.classList.add('playing')}});
-  v.addEventListener('ended',()=>card.classList.remove('playing'));});
+/* galeri: putar otomatis tanpa suara saat terlihat, tombol suara satu per satu */
+const gvo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause();if(!v.muted){v.muted=true;v.parentNode.querySelector('.snd').classList.remove('on');v.parentNode.querySelector('.snd').textContent='🔇'}}}),{threshold:.4});
+document.querySelectorAll('.gal video').forEach(v=>gvo.observe(v));
+document.querySelectorAll('.gal .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentNode.querySelector('video'),turnOn=v.muted;
+  document.querySelectorAll('.gal video').forEach(o=>{o.muted=true;const sb=o.parentNode.querySelector('.snd');sb.classList.remove('on');sb.textContent='🔇'});
+  if(turnOn){v.muted=false;v.currentTime=0;v.play();b.classList.add('on');b.textContent='🔊'}}));
+document.querySelectorAll('.gv').forEach((c,i)=>c.style.transitionDelay=(i%3*0.1)+'s');
 /* FAQ: satu terbuka, yang lain menutup halus */
 document.querySelectorAll('#faq .q').forEach(q=>q.querySelector('button').addEventListener('click',()=>{
   const open=q.classList.contains('open');
