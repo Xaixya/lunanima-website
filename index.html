@@ -536,6 +536,25 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .chk li{font-size:12.5px;opacity:0;transform:translateY(4px);transition:.35s var(--ease)}
 .chk li:before{content:"✓ ";color:#4ade80;font-weight:800}
 .chk li.on{opacity:1;transform:none}
+
+/* cocok: satu kotak ringkas */
+.fitbox{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:34px auto 0;max-width:1000px;background:linear-gradient(160deg,#1a2358cc,#0f1538cc);border:1px solid #e8c46a33;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px #0006}
+.fitbox .c{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:22px 22px 20px;border-right:1px solid #ffffff10!important;border-bottom:1px solid #ffffff10!important}
+.fitbox .c:hover{transform:none!important;background:#ffffff06!important}
+.fitbox .ic{width:40px;height:40px;border-radius:12px;margin-bottom:12px}
+.fitbox .ic svg{width:20px;height:20px}
+.fitbox h3{font-size:16px;margin-bottom:4px}
+.fitbox p{font-size:13.5px;line-height:1.45}
+.fitbox .tag{margin-top:10px;font-size:9.5px;padding:4px 9px}
+@media(max-width:720px){
+ .fitbox{grid-template-columns:1fr 1fr;border-radius:20px;margin-top:24px}
+ .fitbox .c{padding:15px 13px 14px}
+ .fitbox .ic{width:32px;height:32px;border-radius:10px;margin-bottom:9px}
+ .fitbox .ic svg{width:17px;height:17px}
+ .fitbox h3{font-size:13.5px;line-height:1.3}
+ .fitbox p{font-size:11.5px;line-height:1.4}
+ .fitbox .tag{margin-top:8px;font-size:8.5px;padding:3px 7px;letter-spacing:.1em}
+}
 </style>
 </head>
 <body>
@@ -632,13 +651,13 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 
 <section class="rv">
  <div class="center"><span class="eyebrow">Untuk siapa?</span><h2>Lunanima cocok untuk kamu <em>yang...</em></h2></div>
- <div class="fit">
-  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></div><h3>Mau viral tanpa tampil di kamera</h3><p>Channel tanpa wajah (faceless): wajah kamu nggak perlu muncul, karakter kami yang jadi bintangnya.</p><span class="tag">FACELESS</span></div>
-  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></div><h3>Punya cerita, tapi nggak bisa animasi</h3><p>Nggak perlu belajar aplikasi rumit atau bikin kode. Ide kamu cukup ditulis.</p><span class="tag">TANPA SKILL</span></div>
-  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 9l4 2-4 2z"/></svg></div><h3>Mau bangun channel seri</h3><p>Horor, misteri, sejarah, komedi, romansa. Tokoh konsisten bikin penonton nungguin part berikutnya.</p><span class="tag">BIKIN NAGIH</span></div>
-  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Sibuk, tapi mau upload rutin</h3><p>Video dibuat sendiri oleh komputer. Tinggal tidur, bangun videonya sudah jadi.</p><span class="tag">HEMAT WAKTU</span></div>
-  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></div><h3>Mau jual jasa video</h3><p>Bikin video cerita untuk UMKM, brand, atau sekolah dengan kualitas yang bikin klien kaget.</p><span class="tag">CUAN</span></div>
-  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div><h3>Bosan konten asal jadi</h3><p>Hasil sinematik yang beda dari video cepat-jadi di timeline. Penonton langsung sadar bedanya.</p><span class="tag">BEDA KELAS</span></div>
+ <div class="fit fitbox">
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></div><h3>Mau viral tanpa tampil di kamera</h3><p>Wajah kamu nggak perlu muncul, karakter kami yang tampil.</p><span class="tag">FACELESS</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></div><h3>Punya cerita, tapi nggak bisa animasi</h3><p>Cukup tulis idenya. Tanpa aplikasi rumit atau kode.</p><span class="tag">TANPA SKILL</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 9l4 2-4 2z"/></svg></div><h3>Mau bangun channel seri</h3><p>Tokoh yang konsisten bikin penonton nungguin part berikutnya.</p><span class="tag">BIKIN NAGIH</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Sibuk, tapi mau upload rutin</h3><p>Komputer yang kerja. Bangun tidur, videonya sudah jadi.</p><span class="tag">HEMAT WAKTU</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></div><h3>Mau jual jasa video</h3><p>Video cerita untuk UMKM, brand, atau sekolah.</p><span class="tag">CUAN</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div><h3>Bosan konten asal jadi</h3><p>Hasil sinematik, penonton langsung sadar bedanya.</p><span class="tag">BEDA KELAS</span></div>
  </div>
 </section>
 
@@ -672,21 +691,6 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
    <div class="pgrp"><span>🎨 Warna</span><div class="pbtns" data-k="col"><button data-v="nat">Natural</button><button class="on" data-v="sin">Sinematik</button><button data-v="cer">Cerah</button></div></div>
    <p class="phint">Kamera pindah dengan halus, cuaca dan waktu berganti di adegan yang sama. Semua sudah diatur otomatis, kamu tinggal pilih.</p>
   </div>
- </div>
-</section>
-
-<section class="rv">
-  <div class="center"><span class="eyebrow">Kenapa penonton nggak skip</span><h2>9 hal yang bikin <em>orang berhenti scroll.</em></h2></div>
- <div class="feat f9">
-  <div class="fcard"><div class="media"><span class="no">01</span><video data-src="media/f_dunia.mp4" poster="media/f_dunia.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Dunia yang hidup</h3><p>Jalan, toko, rumah, pohon, kendaraan. Kamera naik, kotanya tetap penuh detail.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">02</span><video data-src="media/f_ekspresi.mp4" poster="media/f_ekspresi.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Ekspresi yang kena</h3><p>Kaget, panik, jijik, santai, pas dengan narasi. Wajah tokoh sama dari awal sampai akhir.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">03</span><video data-src="media/h11.mp4" poster="media/h11.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Gerak yang halus</h3><p>Naik motor, berhenti di lampu merah, menoleh. Mulus, nggak kaku.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">04</span><video data-src="media/h3.mp4" poster="media/h3.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Kamera ikut jalan</h3><p>Kamera mengikuti tokoh menyusuri jalan. Semuanya 3D sungguhan, bukan gambar tempelan.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">05</span><video data-src="media/h2.mp4" poster="media/h2.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Dunia masa depan</h3><p>Gedung kaca dan mobil melayang. Cerita apa pun, dunianya bisa dibangun.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">06</span><video data-src="media/h5.mp4" poster="media/h5.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Kota malam yang berkilau</h3><p>Ribuan jendela menyala, lampu kota hidup. Suasana malamnya terasa.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">07</span><video data-src="media/h9.mp4" poster="media/h9.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Detail tiap zaman</h3><p>Papan tulis, label, dan alat sesuai tahun ceritanya. Penonton langsung percaya.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">08</span><video data-src="media/h12.mp4" poster="media/h12.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Cahaya yang bikin merinding</h3><p>Lilin, bayangan, dan ruangan gelap. Cerita misteri jadi makin terasa.</p></div></div>
-  <div class="fcard"><div class="media"><span class="no">09</span><video data-src="media/h1.mp4" poster="media/h1.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Close-up yang bikin tegang</h3><p>Kamera mendekat ke wajah dan meja. Penonton ikut deg-degan.</p></div></div>
  </div>
 </section>
 
