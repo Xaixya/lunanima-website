@@ -352,6 +352,10 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  .row span{flex-basis:112px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.s3x{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px;border-radius:14px;background:rgba(242,201,107,.07);border:1px solid rgba(242,201,107,.22)}
+.s3x img{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.45);flex:none;transform:rotate(-3deg)}
+.s3x p{margin:0;font-size:13.5px;line-height:1.5}.s3x b{color:#f2c96b}
+.tri{display:flex;flex-direction:column;gap:5px;margin-top:4px}.tri i{font-style:normal}.tri em{font-style:normal;color:#f2c96b;font-weight:600}
 </style>
 </head>
 <body>
@@ -510,18 +514,18 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  <div class="demo" id="demo">
   <div class="win"><div class="bar0"><i></i><i></i><i></i><b>Claude + Lunanima</b></div>
    <div class="feed">
-    <div class="msg u" data-s="0">Bikin video: zombie yang masih ingat kebiasaannya 🧟</div>
-    <div class="msg c" data-s="1"><span class="lbl">1 · NASKAH & DAFTAR ADEGAN</span><div class="shots"><span>Pembuka 3 detik</span><span>Lorong gelap</span><span>Pintu diketuk</span><span>Close-up wajah</span><span>Kota terbakar</span><span>Kucing Miso</span><span>Twist</span><span>Part berikutnya</span></div></div>
-    <div class="msg c" data-s="2"><span class="lbl">2 · MERAKIT DUNIA & KARAKTER</span><div class="thumbs"><img src="media/c1.jpg" alt=""><img src="media/c6.jpg" alt=""><img src="media/c2.jpg" alt=""><img src="media/c7.jpg" alt=""></div></div>
+    <div class="msg u" data-s="0">Bikin video: kenapa orang bisa mabuk naik mobil? 🚗</div>
+    <div class="msg c" data-s="1"><span class="lbl">1 · NASKAH & DAFTAR ADEGAN</span><div class="shots"><span>Pembuka 3 detik</span><span>Mobil dari atas</span><span>Jalan berkelok</span><span>Wajah mulai pucat</span><span>Isi otak</span><span>Twist</span><span>Pertanyaan akhir</span></div></div>
+    <div class="msg c" data-s="2"><span class="lbl">2 · MERAKIT DUNIA & KARAKTER</span><div class="thumbs"><img src="media/f_kamera.jpg" alt=""><img src="media/f_dunia.jpg" alt=""><img src="media/b5.jpg" alt=""><img src="media/b3.jpg" alt=""></div></div>
     <div class="msg c" data-s="3"><span class="lbl">3 · CEK OTOMATIS</span><div class="qa"><div>Nggak ada yang tembus-tembusan</div><div>Nggak ada benda melayang</div><div>Nggak ada layar hitam</div></div></div>
-    <div class="msg c" data-s="4"><span class="lbl">4 · BIKIN VIDEO</span>Membuat video HD vertikal...<div class="prog"><i></i></div></div>
+    <div class="msg c" data-s="4"><span class="lbl">4 · BIKIN VIDEO</span>Membuat video HD...<div class="prog"><i></i></div></div>
    </div></div>
-  <div><div class="phone" id="demophone"><div class="wait">🌙<br>Video kamu<br>muncul di sini</div><video src="media/c6.mp4" poster="media/c6.jpg" muted playsinline preload="none" loop></video></div><div class="stage" id="demostage">Menunggu ide...</div></div>
+  <div><div class="phone" id="demophone"><div class="wait">🌙<br>Video kamu<br>muncul di sini</div><video src="media/d_phone.mp4" poster="media/d_phone.jpg" muted playsinline preload="none" loop></video></div><div class="stage" id="demostage">Menunggu ide...</div></div>
  </div>
  <div class="steps" style="margin-top:56px">
   <div class="step lux"><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel satu pesan pembuka yang sudah kami siapkan. Cukup sekali.</p></div>
   <div class="step lux"><h3>Ketik 1 ide</h3><p>Claude langsung bikinin naskah dengan pembuka 3 detik yang bikin penasaran. Kamu tinggal bikin suaranya (rekam sendiri atau pakai pengisi suara AI).</p></div>
-  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, Claude merakit dan membuat videonya (vertikal, siap HP). Sudah termasuk sampul yang bikin penasaran, judul pendek, dan hashtag yang lagi tren.</p></div>
+  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, videonya langsung jadi. Pas buat TikTok, Reels, dan Shorts.</p><div class="s3x"><img src="media/sampul.jpg" alt="Contoh sampul Lunanima"><p><b>Plus sampul clickbait</b> yang bikin orang berhenti scroll, judul, dan hashtag yang lagi tren. Tenang aja, Claude yang riset sendiri di TikTok, IG, dan YouTube, disesuaikan sama naskah kamu.</p></div></div>
  </div>
 </section>
 
@@ -530,9 +534,9 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
  <div class="pkg">
   <ul class="list">
    <li><b>Kamera yang ngikutin cerita</b><span>Kamera otomatis pindah sudut, terbang dari atas, atau melihat dari mata tokoh sesuai isi cerita. Warnanya cantik seperti film.</span></li>
-   <li><b>Naskah otomatis dari 1 ide</b><span>Pembuka 3 detik yang bikin penasaran, alur seru, dan pertanyaan di akhir biar komentar ramai.</span></li>
+   <li><b>Naskah otomatis dari 1 ide</b><span class="tri"><i>⚡ <em>3 detik pertama</em> bikin orang berhenti scroll</i><i>🍿 <em>Ceritanya</em> bikin nonton sampai habis</i><i>💬 <em>Endingnya</em> bikin kolom komentar ramai</i></span></li>
    <li><b>Dunia 3D yang hidup</b><span>Kota, kampung, gang, interior, alam, sampai era sejarah. Dunia yang paling cocok dipilih otomatis sesuai naskahmu.</span></li>
-   <li><b>Karakter ekspresif, bukan template</b><span>Rambut dan pakaian mengikuti zaman cerita, ekspresi pas dengan narasi, konsisten dari awal sampai akhir. Bisa juga pakai karakter milikmu sendiri.</span></li>
+   <li><b>Karakter ekspresif, bukan template</b><span>Setiap tokoh punya gaya sendiri: rambut, baju, dan zamannya beda-beda. Ekspresinya ikut cerita, wajahnya tetap sama dari awal sampai akhir. Mau pakai karakter kamu sendiri? Tinggal kirim gambarnya.</span></li>
    <li><b>Sampul yang bikin berhenti scroll</b><span>Sampul yang bikin penasaran otomatis jadi gambar pembuka, lengkap dengan judul pendek dan hashtag yang lagi tren.</span></li>
    <li><b>Kartu "part berikutnya" yang bikin nagih</b><span>Cuplikan di akhir video bikin penonton nungguin lanjutannya dan pencet follow.</span></li>
    <li><b>Cek kesalahan otomatis</b><span>Benda tembus-tembusan, benda melayang, dan layar hitam dicek sebelum video dibuat.</span></li>
