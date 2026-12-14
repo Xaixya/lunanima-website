@@ -587,6 +587,26 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .s3x:hover .fan.f5 img:nth-child(3){transform:translateY(-6px) scale(1.04)}
 .s3x:hover .fan.f5 img:nth-child(4){transform:rotate(11deg) translateX(5px) translateY(-2px)}
 .s3x:hover .fan.f5 img:nth-child(5){transform:rotate(22deg) translateX(10px)}
+
+/* alur 3 langkah */
+.plan{display:grid;grid-template-columns:1fr 110px 1fr 110px 1fr;align-items:start;max-width:1000px;margin:56px auto 0}
+.fn{text-align:center;padding:0 6px}
+.fnum{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-weight:800;font-size:19px;margin-bottom:14px;box-shadow:0 0 0 6px #e8c46a10;background:#0f1640}
+.fn h3{font-size:18px;margin-bottom:6px;color:var(--cream)}
+.fn p{color:var(--muted);font-size:14.5px;line-height:1.5;max-width:260px;margin:0 auto}
+.fa{padding-top:2px}
+.farr{width:100%;height:auto;overflow:visible}
+.farr path{stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.farr .dr{stroke-dasharray:140;stroke-dashoffset:140;transition:stroke-dashoffset 1.1s var(--ease)}
+.farr .hd{opacity:0;transition:opacity .3s 1s}
+.farr.v{display:none}
+.plan.in .farr .dr{stroke-dashoffset:0}.plan.in .farr .hd{opacity:1}
+.plan.in .fa:nth-of-type(4) .dr{transition-delay:.9s}.plan.in .fa:nth-of-type(4) .hd{transition-delay:1.9s}
+.plan .fn{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.plan.in .fn{opacity:1;transform:none}
+.plan.in .fn:nth-of-type(3){transition-delay:.6s}.plan.in .fn:nth-of-type(5){transition-delay:1.5s}
+@media(max-width:720px){.plan{grid-template-columns:1fr;margin-top:36px}.farr.h{display:none}.farr.v{display:block;width:54px;margin:6px auto}.fa{padding:0}}
+@media(prefers-reduced-motion:reduce){.farr .dr{stroke-dashoffset:0}.farr .hd,.plan .fn{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -764,11 +784,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
    </div></div>
   <div><div class="phone" id="demophone"><div class="wait">🌙<br>Video kamu<br>muncul di sini</div><video data-src="media/d_final.mp4" poster="media/d_final.jpg" muted playsinline preload="none" loop></video></div><div class="stage" id="demostage">Menunggu ide...</div></div>
  </div>
- <div class="steps" style="margin-top:56px">
-  <div class="step lux"><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel satu pesan pembuka yang sudah kami siapkan. Cukup sekali.</p></div>
-  <div class="step lux"><h3>Ketik 1 ide</h3><p>Claude langsung bikinin naskah dengan pembuka 3 detik yang bikin penasaran. Kamu tinggal bikin suaranya (rekam sendiri atau pakai pengisi suara AI).</p></div>
-  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, videonya langsung jadi. Pas buat TikTok, Reels, dan Shorts.</p></div>
- </div>
+ <div class="plan" id="flow"><div class="fn"><span class="fnum">1</span><h3>Buka Claude, unggah file</h3><p>Cukup sekali.</p></div><div class="fa"><svg class="farr h" viewBox="0 0 120 60" fill="none"><path class="dr" d="M4 38 C 30 8, 70 6, 104 28" /><path class="hd" d="M92 18 L106 29 L90 36"/></svg><svg class="farr v" viewBox="0 0 60 70" fill="none"><path class="dr" d="M22 4 C 6 26, 44 34, 30 60" /><path class="hd" d="M20 52 L30 63 L39 51"/></svg></div><div class="fn"><span class="fnum">2</span><h3>Ketik 1 ide</h3><p>Naskahnya dibikinin Claude.</p></div><div class="fa"><svg class="farr h" viewBox="0 0 120 60" fill="none"><path class="dr" d="M4 38 C 30 8, 70 6, 104 28" /><path class="hd" d="M92 18 L106 29 L90 36"/></svg><svg class="farr v" viewBox="0 0 60 70" fill="none"><path class="dr" d="M22 4 C 6 26, 44 34, 30 60" /><path class="hd" d="M20 52 L30 63 L39 51"/></svg></div><div class="fn"><span class="fnum">3</span><h3>Video jadi, tinggal upload</h3><p>TikTok, Reels, Shorts.</p></div></div>
  <div class="s3x s3wide"><div class="fan f5"><img src="media/sampul_s5.jpg" alt=""><img src="media/sampul_s1.jpg" alt=""><img src="media/sampul_s4.jpg" alt="Contoh sampul Lunanima"><img src="media/sampul_s6.jpg" alt=""><img src="media/sampul_s3.jpg" alt=""></div><p><b>Plus sampul clickbait</b> yang bikin orang berhenti scroll, judul, dan hashtag yang lagi tren. Tenang aja, Claude yang riset sendiri di TikTok, IG, dan YouTube, disesuaikan sama naskah kamu.</p></div>
 </section>
 
@@ -1006,5 +1022,6 @@ if(document.readyState==='complete')setTimeout(start,300);else window.addEventLi
 })();
 </script>
 <script>document.querySelectorAll('#klist details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('#klist details').forEach(o=>{if(o!==d)o.open=false})}));</script>
+<script>(()=>{const f=document.getElementById('flow');if(!f)return;new IntersectionObserver(([e],o)=>{if(e.isIntersecting){f.classList.add('in');o.disconnect()}},{threshold:.3}).observe(f)})();</script>
 </body>
 </html>
