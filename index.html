@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lunanima — Library Animasi Blender untuk Konten Cerita</title>
+<title>Lunanima — Bikin Animasi Cerita Pakai Claude</title>
 <meta name="description" content="Library animasi Blender siap pakai: karakter 2D ekspresif di dunia 3D yang hidup, kamera sinematik yang mengikuti cerita, update seumur hidup.">
 <meta property="og:title" content="Lunanima — Library Animasi Blender">
 <meta property="og:description" content="Dibuat di Blender sungguhan, bukan video AI. Karakter ekspresif, dunia hidup, kamera sinematik.">
@@ -55,6 +55,7 @@ h2{font-size:clamp(26px,3.5vw,36px);text-align:center;margin-bottom:10px}
 .list li:before{content:"☾";position:absolute;left:4px;color:var(--gold);font-size:18px}
 .price{background:linear-gradient(160deg,#1d2860,#121a40);border:1px solid #e8c46a55;border-radius:22px;padding:30px;text-align:center;position:sticky;top:20px}
 .price .tag{color:var(--muted);font-size:14px}
+.price .coret{color:var(--muted);text-decoration:line-through;font-size:18px;margin-top:6px}
 .price .amt{font-size:40px;font-weight:800;color:var(--gold);margin:8px 0}
 .price small{display:block;color:var(--muted);margin:12px 0 22px}
 .faq details{background:#111a3e;border:1px solid #ffffff14;border-radius:14px;padding:16px 20px;margin-bottom:12px}
@@ -80,8 +81,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;b
 <header class="hero">
  <div>
   <div class="badge">☾ Dibuat di Blender sungguhan, bukan video AI</div>
-  <h1>Bikin animasi cerita yang <em>bikin orang berhenti scroll.</em></h1>
-  <p class="lead">Library animasi Blender siap pakai: karakter 2D ekspresif di dunia 3D yang hidup, dengan kamera sinematik yang ikut alur cerita. Kualitasnya naik terus, setiap hari.</p>
+  <h1>Dunia, karakter, dan kameranya <em>sudah kami bangun.</em></h1>
+  <p class="lead">Claude kamu tinggal menjalankan ide kamu. Kirim naskah + suara, animasi cerita siap upload. Hemat limit, cukup Claude Pro.</p>
   <div class="cta-row">
    <a class="btn buy" href="#">Beli Sekarang</a>
    <a class="btn ghost" href="#contoh">Lihat contoh</a>
@@ -98,8 +99,18 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;b
   <div class="card"><div class="ic">🌆</div><h3>Dunia yang hidup</h3><p>Kota, gang, rumah, kendaraan, orang lalu-lalang. Detail di setiap sudut, tanpa latar kosong.</p></div>
   <div class="card"><div class="ic">🎭</div><h3>Karakter ekspresif</h3><p>Ekspresi kaget, panik, jijik, santai, sinkron dengan narasi. Konsisten dari shot ke shot.</p></div>
   <div class="card"><div class="ic">🎨</div><h3>Warna sinematik</h3><p>Color grade kaya tapi natural, cahaya dan bayangan nyata dari render Blender.</p></div>
-  <div class="card"><div class="ic">📈</div><h3>Dibentuk dari data</h3><p>Hook, sampul, dan alur diasah dari insight video yang benar-benar FYP, bukan tebak-tebakan.</p></div>
+  <div class="card"><div class="ic">📈</div><h3>Dibentuk dari data</h3><p>Hook, sampul, dan alur diasah dari video yang benar-benar FYP. Salah satunya tembus 388 ribu views dan 2.200+ share.</p></div>
   <div class="card"><div class="ic">♾️</div><h3>Update seumur hidup</h3><p>Kualitas naik bertahap setiap hari. Laporkan bug atau ide, masuk ke versi berikutnya.</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>Cara kerjanya</h2>
+ <p class="sub">Tiga langkah, tanpa harus bisa animasi.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">1️⃣</div><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel Prompt Mulai yang sudah kami siapkan.</p></div>
+  <div class="card"><div class="ic">2️⃣</div><h3>Kirim naskah + suara</h3><p>Kirim naskah dan file mp3 kamu, atau minta Claude bikinin ide dan naskahnya.</p></div>
+  <div class="card"><div class="ic">3️⃣</div><h3>Video jadi</h3><p>Claude merakit shot dari dunia dan karakter siap pakai, lalu merender videonya. Kamu tinggal upload.</p></div>
  </div>
 </section>
 
@@ -123,14 +134,16 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;b
    <li>Sistem kamera sinematik dan color grade</li>
    <li>Template sampul clickbait dan kartu "part berikutnya"</li>
    <li>Watermark bisa diganti logo dan nama channel kamu</li>
-   <li>Panduan lengkap langkah demi langkah</li>
+   <li>Prompt Mulai, tinggal salin-tempel ke Claude</li>
+   <li>Panduan PDF bergambar langkah demi langkah</li>
    <li>Update seumur hidup</li>
   </ul>
   <div class="price">
    <div class="tag">Harga perkenalan</div>
+   <div class="coret" id="coret"></div>
    <div class="amt" id="harga">Segera</div>
    <a class="btn buy" href="#" style="width:100%">Beli Sekarang</a>
-   <small>Pembayaran aman lewat Lynk.id</small>
+   <small>Pembayaran aman lewat Lynk.id<br>⚠️ Butuh akun Claude Pro (Max disarankan)</small>
   </div>
  </div>
 </section>
@@ -138,7 +151,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;b
 <section class="faq">
  <h2>Pertanyaan umum</h2>
  <p class="sub"></p>
- <details><summary>Perlu software berbayar?</summary><p>Tidak. Lunanima berjalan di Blender, yang gratis dan open-source.</p></details>
+ <details><summary>Apa yang saya butuhkan?</summary><p>Akun Claude Pro (Max disarankan). Paket gratis Claude tidak bisa dipakai. Blender dan semua tools lainnya gratis.</p></details>
+ <details><summary>Apakah boros limit Claude?</summary><p>Tidak. Dunia, karakter, dan kamera sudah jadi, jadi Claude cukup merakit dan merender. Kalau mau lebih cepat, bisa render di GPU sewaan (opsional, mulai beberapa ribu rupiah per video). Tutorialnya ada di panduan.</p></details>
  <details><summary>Ini video AI?</summary><p>Bukan. Setiap karakter, dunia, dan gerakan kamera dibangun dan dirender di Blender sungguhan.</p></details>
  <details><summary>Bisa dipakai untuk channel saya sendiri?</summary><p>Bisa. Watermark bisa diganti dengan logo dan nama channel kamu.</p></details>
  <details><summary>Bagaimana dengan update?</summary><p>Pembeli dapat update seumur hidup. Setiap versi baru membawa perbaikan dan aset baru.</p></details>
@@ -151,9 +165,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px;b
 <script>
 // GANTI dua baris ini saja kalau link Lynk.id dan harga sudah siap
 const LINK_BELI = "#";          // contoh: "https://lynk.id/lunanima/xxxx"
-const HARGA = "Segera";         // contoh: "Rp 149.000"
+const HARGA = "Rp299.000";      // harga sekarang
+const HARGA_CORET = "Rp599.000"; // harga dicoret (kosongkan "" kalau tidak pakai)
 
 document.getElementById('harga').textContent = HARGA;
+document.getElementById('coret').textContent = HARGA_CORET;
 document.querySelectorAll('.buy').forEach(a=>{
   if(LINK_BELI !== "#"){a.href=LINK_BELI;a.target="_blank";a.rel="noopener";}
   else a.addEventListener('click',e=>{e.preventDefault();alert('Pembelian segera dibuka. Pantau Instagram @lunanima.id ya!');});
