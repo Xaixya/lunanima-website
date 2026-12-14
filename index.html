@@ -360,6 +360,13 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .payb span{font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid #ffffff22;color:#cfd5f2;background:#ffffff08}
 .payb .qris{color:#0b1030;background:linear-gradient(135deg,#f2c96b,#e9a84a);border:0}
 .pay p{margin:0 auto 6px;font-size:13px;line-height:1.5;color:#cfd5f2;max-width:330px}.pay p b{color:#f2c96b}.pay small{font-size:11.5px;color:#7f88b0}
+.cd{margin:20px 0 22px;padding:14px;border-radius:16px;background:#ffffff08;border:1px solid #e8c46a33}
+.cdt{font-size:13px;color:var(--muted);margin-bottom:10px}.cdt b{color:var(--cream)}
+.cdn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cdn div{background:linear-gradient(180deg,#1b2766,#111a45);border:1px solid #e8c46a2e;border-radius:12px;padding:8px 0}
+.cdn b{display:block;font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.cdn span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.cdx{font-size:11.5px;color:#7f88b0;margin-top:10px}
 </style>
 </head>
 <body>
@@ -550,12 +557,12 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
    <li><b>Sekali beli, akses & update seumur hidup</b><span>Nggak ada biaya bulanan. Setiap versi baru yang makin bagus langsung kamu dapat, gratis selamanya.</span></li>
   </ul>
   <div class="price">
-   <span class="pill">HARGA PERKENALAN</span>
+   <span class="pill ppill">PROMO AKHIR TAHUN</span>
    <div class="coret" id="coret"></div>
    <div class="amt" id="harga-now"></div>
    <div class="save" id="save"></div>
    <div class="once">Sekali bayar · akses & update seumur hidup · tanpa biaya bulanan</div>
-   <div class="slots"><div class="t"><span>Khusus <b id="kuota"></b> pembeli pertama</span><span>Sisa <b id="sisa"></b></span></div><div class="bar"><i id="slotbar"></i></div></div>
+   <div class="cd" id="cd"><div class="cdt">Harga promo berakhir <b>31 Desember 2026</b></div><div class="cdn"><div><b id="cd-d">0</b><span>hari</span></div><div><b id="cd-h">0</b><span>jam</span></div><div><b id="cd-m">0</b><span>menit</span></div><div><b id="cd-s">0</b><span>detik</span></div></div><div class="cdx">Mulai 1 Januari 2027 harga kembali normal <span class="sbc"></span>.</div></div>
    <a class="btn buy" href="#" style="width:100%">Ambil Lunanima</a>
    <div class="req">*Dipakai bersama akun Claude Pro kamu</div>
    <div class="pay"><div class="payb"><span class="qris">QRIS</span><span>Bank</span><span>E-wallet</span></div><p>Bayar pakai QRIS dari aplikasi bank atau e-wallet apa aja. Setelah bayar, file <b>langsung bisa diunduh</b> dan langsung kamu pakai.</p><small>🔒 Pembayaran aman lewat Lynk.id</small></div>
@@ -595,21 +602,23 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 <script>
 /* ===== UBAH DI SINI SAJA ===== */
 const LINK_BELI   = "#";            // link produk Lynk.id, contoh "https://lynk.id/lunanima/xxxx"
-const HARGA       = 299000;         // harga sekarang
-const HARGA_CORET = 599000;         // harga dicoret
-const KUOTA       = 100;            // jumlah slot harga perkenalan
-const TERJUAL     = 0;              // ISI dengan jumlah penjualan ASLI dari Lynk.id
+const HARGA       = 99000;          // harga promo
+const HARGA_CORET = 299000;         // harga normal (dicoret selama promo)
+const PROMO_SAMPAI= "2027-01-01T00:00:00+07:00"; // promo habis (WIB); setelah ini harga otomatis jadi normal
 /* ============================= */
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
-const sisa=Math.max(KUOTA-TERJUAL,0);
-document.getElementById('coret').textContent=rp(HARGA_CORET);
-document.getElementById('harga-now').textContent=rp(HARGA);
-document.getElementById('save').textContent="Hemat "+Math.round((1-HARGA/HARGA_CORET)*100)+"%";
-document.getElementById('kuota').textContent=KUOTA;
-document.getElementById('sisa').textContent=sisa+" slot";
-document.getElementById('closing-price').textContent="Sekali bayar "+rp(HARGA)+", khusus "+KUOTA+" pembeli pertama.";
-document.querySelectorAll('.sticky-price').forEach(e=>e.textContent=rp(HARGA));
-document.querySelectorAll('.sbc').forEach(e=>e.textContent=rp(HARGA_CORET));
+const END=new Date(PROMO_SAMPAI).getTime(),promo=Date.now()<END,NOW=promo?HARGA:HARGA_CORET;
+document.getElementById('coret').textContent=promo?rp(HARGA_CORET):'';
+document.getElementById('harga-now').textContent=rp(NOW);
+document.getElementById('save').textContent=promo?"Hemat "+Math.round((1-HARGA/HARGA_CORET)*100)+"%":"";
+document.getElementById('closing-price').textContent=promo?"Cuma "+rp(HARGA)+" sekali bayar, promo sampai 31 Desember 2026.":"Sekali bayar "+rp(NOW)+", akses seumur hidup.";
+document.querySelectorAll('.sticky-price').forEach(e=>e.textContent=rp(NOW));
+document.querySelectorAll('.sbc').forEach(e=>e.textContent=promo?rp(HARGA_CORET):'');
+document.querySelector('#cd .cdx .sbc').textContent=rp(HARGA_CORET);
+if(!promo){document.getElementById('cd').style.display='none';document.querySelectorAll('.ppill').forEach(e=>e.style.display='none');}
+else{const z=n=>String(n).padStart(2,'0'),tick=()=>{let t=Math.max(0,END-Date.now())/1000;
+ document.getElementById('cd-d').textContent=Math.floor(t/86400);document.getElementById('cd-h').textContent=z(Math.floor(t%86400/3600));
+ document.getElementById('cd-m').textContent=z(Math.floor(t%3600/60));document.getElementById('cd-s').textContent=z(Math.floor(t%60));};tick();setInterval(tick,1000);}
 document.querySelectorAll('.buy').forEach(a=>{
   if(a.getAttribute('href')==='#harga' && a.closest('nav,header')) return;
   if(LINK_BELI!=="#"){a.href=LINK_BELI;a.target="_blank";a.rel="noopener";}
@@ -618,7 +627,6 @@ document.querySelectorAll('.buy').forEach(a=>{
 /* reveal + animasi saat terlihat */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
   el.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
-  el.querySelectorAll('#slotbar').forEach(b=>b.style.width=(sisa/KUOTA*100)+'%');
   el.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count,s=performance.now();const f=n=>{const p=Math.min((n-s)/1400,1),v=Math.round(t*(1-Math.pow(1-p,3)));c.textContent=(t>=1000&&t<100000&&c.dataset.plus?(p===1?(t/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+' rb+':v.toLocaleString('id-ID')):v.toLocaleString('id-ID'))+(c.dataset.suffix||'')+(c.dataset.plus&&p===1&&!(t>=1000&&t<100000)?'+':'');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
   setTimeout(()=>el.querySelectorAll('.fit .c').forEach(c=>c.style.transitionDelay='0s'),1600);
   io.unobserve(el);}),{threshold:.12});
