@@ -528,8 +528,9 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .pbtns button:disabled{opacity:.38;cursor:not-allowed;transform:none}
 .pbtns button:disabled:after{content:" · segera";font-size:10px;font-weight:500}
 
-.tbox{margin-top:6px;padding:10px 12px;border-radius:12px;background:#fff8e8;color:#2a1d05;font-size:13.5px;font-weight:600;min-height:40px;border:1px solid #e8c46a88}
-.tbox .caret{display:inline-block;width:2px;height:15px;background:#2a1d05;vertical-align:-2px;margin-left:1px;animation:cblink 1s steps(1) infinite}
+.tbox{margin-top:8px;padding:8px 13px;border-radius:12px;background:#ffffff0d;color:var(--cream);font-size:13.5px;font-weight:500;min-height:36px;border:1px solid var(--line);display:inline-block;max-width:100%}
+.tbox:before{content:'"';color:var(--gold)}.tbox:after{content:'"';color:var(--gold)}
+.tbox .caret{display:inline-block;width:2px;height:15px;background:var(--gold);vertical-align:-2px;margin-left:1px;animation:cblink 1s steps(1) infinite}
 @keyframes cblink{50%{opacity:0}}
 .chk{list-style:none;margin:10px 0 2px;display:grid;gap:5px}
 .chk li{font-size:12.5px;opacity:0;transform:translateY(4px);transition:.35s var(--ease)}
@@ -847,7 +848,7 @@ const M=[...d.querySelectorAll('.msg')];let running=false,timers=[];const T=(f,m
 const reset=()=>{timers.forEach(clearTimeout);timers=[];M.forEach(m=>m.classList.remove('show'));d.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));d.querySelector('.prog i').style.width='0';ph.classList.remove('done');v.pause();v.currentTime=0;st.textContent='Menunggu ide...'};
 const run=()=>{reset();let t=300;
  T(()=>{M[0].classList.add('show');st.textContent='Ide masuk'},t);t+=900;
- T(()=>{M[1].classList.add('show');st.textContent='Mengetik ide'},t);{const ty=M[1].querySelector('.typed'),txt='Bikin video: kenapa orang bisa mabuk naik mobil?';T(()=>{ty.textContent=''},t);[...txt].forEach((ch,i)=>T(()=>{ty.textContent+=ch},t+300+i*38));t+=300+txt.length*38+200;T(()=>{st.textContent='Menyusun naskah & adegan'},t);M[1].querySelectorAll('.chk li').forEach((e,i)=>T(()=>e.classList.add('on'),t+i*320));t+=4*320+500;}
+ T(()=>{M[1].classList.add('show');st.textContent='Mengetik ide'},t);{const ty=M[1].querySelector('.typed'),txt='Kenapa orang bisa mabuk naik mobil?';T(()=>{ty.textContent=''},t);[...txt].forEach((ch,i)=>T(()=>{ty.textContent+=ch},t+300+i*38));t+=300+txt.length*38+200;T(()=>{st.textContent='Menyusun naskah & adegan'},t);M[1].querySelectorAll('.chk li').forEach((e,i)=>T(()=>e.classList.add('on'),t+i*320));t+=4*320+500;}
  T(()=>{M[2].classList.add('show');st.textContent='Merakit dunia'},t);M[2].querySelectorAll('.thumbs video').forEach((e,i)=>T(()=>{e.classList.add('on');e.play().catch(()=>{})},t+300+i*280));t+=2000;
  T(()=>{M[3].classList.add('show');st.textContent='Cek otomatis'},t);M[3].querySelectorAll('.qa div').forEach((e,i)=>T(()=>e.classList.add('on'),t+300+i*380));t+=1800;
  T(()=>{M[4].classList.add('show');st.textContent='Membuat video';d.querySelector('.prog i').style.width='100%'},t);t+=2600;
