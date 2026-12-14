@@ -129,7 +129,7 @@ section{padding:90px 0}
 .win2 .wbar i{width:8px;height:8px;border-radius:50%;background:#ffffff26}
 .win2 .wbar span{margin-left:6px}
 .win2 img{display:block;width:100%}
-.win2.tall .vbadge{top:auto;bottom:12px;left:auto;right:12px;font-size:11px}
+.win2.tall .vbadge{top:4px;left:auto;right:8px;font-size:10px;padding:3px 9px}
 .viral .win2:not(.tall){margin-top:4px;max-width:440px}
 .viral{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;max-width:900px;margin:44px auto 0;background:linear-gradient(160deg,#18225a,#0f1739);border:1px solid #e8c46a44;border-radius:28px;padding:24px;box-shadow:0 30px 80px #0008}
 .vcover{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/16;border:4px solid #1c2658}
@@ -166,7 +166,45 @@ section{padding:90px 0}
 .rv .gv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in .gv{opacity:1;transform:none}
 .rv.in .gv:hover{transform:translateY(-8px)}
-@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr);gap:14px}.gframe{border-radius:18px}.snd{width:36px;height:36px;font-size:15px;right:8px;bottom:8px}}
+@media(max-width:900px){.gal{gap:14px}.gframe{border-radius:18px}.snd{width:36px;height:36px;font-size:15px;right:8px;bottom:8px}}
+.grow{position:relative;margin-top:4px;background:#0b1030;border:1px solid #e8c46a33;border-radius:18px;padding:16px 16px 12px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ghead span{font-size:12px;color:var(--muted)}
+.ghead b{font-size:20px;color:var(--gold)}
+.gsvg{width:100%;height:150px;display:block;overflow:visible}
+.gline{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s var(--ease) .2s}
+.garea{opacity:0;transition:opacity 1.2s ease 1.6s}
+.rv.in .gline{stroke-dashoffset:0}.rv.in .garea{opacity:1}
+.gdot2,.gring{opacity:0;transition:opacity .4s 2.5s}
+.rv.in .gdot2{opacity:1}
+.rv.in .gring{opacity:1;animation:ring 1.8s ease-out 2.6s infinite;transform-origin:590.0px 30.0px}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.gfoot{display:flex;justify-content:space-between;font-size:11px;color:#7f88b0;margin-top:6px}
+.gfoot .up{color:#7fd6a4;font-weight:700}
+/* lux cards */
+.lux{position:relative;isolation:isolate;background:linear-gradient(160deg,#ffffff0d,#ffffff03) padding-box,linear-gradient(160deg,#ffffff24,#ffffff08 40%,#e8c46a22) border-box!important;border:1px solid transparent!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .6s var(--ease),background .6s!important}
+.lux:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),#e8c46a1f,transparent 60%)}
+.lux:hover:before{opacity:1}
+.lux:hover{background:linear-gradient(160deg,#ffffff12,#ffffff05) padding-box,linear-gradient(160deg,#e8c46acc,#e8c46a22 45%,#ffffff22) border-box!important;box-shadow:0 24px 60px #0009,0 0 40px #e8c46a14}
+.lux .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--gold);background:linear-gradient(145deg,#e8c46a24,#e8c46a08);border:1px solid #e8c46a40;box-shadow:inset 0 1px 0 #ffffff1a,0 8px 20px #0006;font-size:0}
+.lux .ic svg{width:26px;height:26px}
+.lux h3{letter-spacing:-.01em}
+.fit .tag{display:inline-block;margin-top:16px;font-size:10px;letter-spacing:.14em;padding:5px 11px;border-radius:999px;color:var(--gold);background:#e8c46a12;border:1px solid #e8c46a3a}
+.fit .c:after{display:none}
+@media(hover:none){.lux:before{display:none}}
+.galwrap{position:relative;margin-top:44px}
+.gal{display:flex!important;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 26px;margin-top:0!important;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal .gv{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start}
+.gnav{position:absolute;top:42%;z-index:5;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--cream);background:#121a44d9;backdrop-filter:blur(10px);border:1px solid #e8c46a55;box-shadow:0 10px 30px #0008;transition:transform .3s var(--ease),opacity .3s,background .3s}
+.gnav:hover{transform:scale(1.08);background:linear-gradient(135deg,#f6dd92,var(--gold2));color:#1a1405}
+.gnav svg{width:22px;height:22px}
+.gnav.prev{left:-22px}.gnav.next{right:-22px}
+.gnav[disabled]{opacity:0;pointer-events:none}
+.gdots{display:flex;justify-content:center;gap:8px;margin:4px 0 12px}
+.gdots i{width:8px;height:8px;border-radius:99px;background:#ffffff30;transition:width .4s var(--ease),background .4s;cursor:pointer}
+.gdots i.on{width:26px;background:var(--gold)}
+@media(max-width:900px){.gal .gv{flex-basis:72%}.gnav{width:42px;height:42px;top:38%}.gnav.prev{left:4px}.gnav.next{right:4px}}
 /* carousel */
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 20px 20px;margin:0 -20px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -360,7 +398,17 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
     <div><span class="n" data-count="2600" data-plus="1">0</span><small>🔖 disimpan</small></div>
     <div><span class="n" data-count="37" data-suffix=" dtk">0</span><small>⏱️ rata-rata ditonton</small></div>
    </div>
-   <div class="win2"><div class="wbar"><i></i><i></i><i></i><span>Instagram Insights · 30 hari</span></div><img src="media/insights_30hari.jpg" alt="Tayangan 30 hari 1.004.211"></div>
+   <div class="grow"><div class="ghead"><span>Total tayangan · 30 hari</span><b>1.004.211</b></div>
+   <svg viewBox="0 0 600 220" preserveAspectRatio="none" class="gsvg"><defs>
+    <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c46a" stop-opacity=".45"/><stop offset="1" stop-color="#e8c46a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#8f7a46"/><stop offset=".8" stop-color="#e8c46a"/><stop offset="1" stop-color="#fff2c4"/></linearGradient>
+    <filter id="gg"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <path class="garea" d="M10.0 209.5 C13.3 209.4 23.3 209.1 30.0 208.9 C36.7 208.7 43.3 209.1 50.0 208.1 C56.7 207.1 63.3 203.8 70.0 202.7 C76.7 201.6 83.3 201.8 90.0 201.3 C96.7 200.8 103.3 200.2 110.0 199.7 C116.7 199.3 123.3 198.9 130.0 198.6 C136.7 198.3 143.3 198.0 150.0 197.8 C156.7 197.6 163.3 197.5 170.0 197.3 C176.7 197.1 183.3 196.9 190.0 196.7 C196.7 196.6 203.3 196.4 210.0 196.2 C216.7 196.0 223.3 195.7 230.0 195.4 C236.7 195.1 243.3 194.9 250.0 194.6 C256.7 194.3 263.3 193.8 270.0 193.5 C276.7 193.2 283.3 192.9 290.0 192.7 C296.7 192.4 303.3 192.1 310.0 191.9 C316.7 191.6 323.3 191.6 330.0 191.3 C336.7 191.0 343.3 190.5 350.0 190.0 C356.7 189.5 363.3 188.8 370.0 188.3 C376.7 187.8 383.3 187.4 390.0 187.0 C396.7 186.6 403.3 187.4 410.0 185.9 C416.7 184.4 423.3 179.5 430.0 177.8 C436.7 176.1 443.3 176.1 450.0 175.6 C456.7 175.1 463.3 175.4 470.0 174.8 C476.7 174.2 483.3 172.8 490.0 172.1 C496.7 171.4 503.3 171.4 510.0 170.8 C516.7 170.1 523.3 169.3 530.0 168.3 C536.7 167.4 543.3 178.0 550.0 165.1 C556.7 152.2 563.3 113.4 570.0 90.9 C576.7 68.4 586.7 40.2 590.0 30.0 L590.0 220 L10.0 220 Z" fill="url(#ga)"/>
+    <path class="gline glow" d="M10.0 209.5 C13.3 209.4 23.3 209.1 30.0 208.9 C36.7 208.7 43.3 209.1 50.0 208.1 C56.7 207.1 63.3 203.8 70.0 202.7 C76.7 201.6 83.3 201.8 90.0 201.3 C96.7 200.8 103.3 200.2 110.0 199.7 C116.7 199.3 123.3 198.9 130.0 198.6 C136.7 198.3 143.3 198.0 150.0 197.8 C156.7 197.6 163.3 197.5 170.0 197.3 C176.7 197.1 183.3 196.9 190.0 196.7 C196.7 196.6 203.3 196.4 210.0 196.2 C216.7 196.0 223.3 195.7 230.0 195.4 C236.7 195.1 243.3 194.9 250.0 194.6 C256.7 194.3 263.3 193.8 270.0 193.5 C276.7 193.2 283.3 192.9 290.0 192.7 C296.7 192.4 303.3 192.1 310.0 191.9 C316.7 191.6 323.3 191.6 330.0 191.3 C336.7 191.0 343.3 190.5 350.0 190.0 C356.7 189.5 363.3 188.8 370.0 188.3 C376.7 187.8 383.3 187.4 390.0 187.0 C396.7 186.6 403.3 187.4 410.0 185.9 C416.7 184.4 423.3 179.5 430.0 177.8 C436.7 176.1 443.3 176.1 450.0 175.6 C456.7 175.1 463.3 175.4 470.0 174.8 C476.7 174.2 483.3 172.8 490.0 172.1 C496.7 171.4 503.3 171.4 510.0 170.8 C516.7 170.1 523.3 169.3 530.0 168.3 C536.7 167.4 543.3 178.0 550.0 165.1 C556.7 152.2 563.3 113.4 570.0 90.9 C576.7 68.4 586.7 40.2 590.0 30.0" fill="none" stroke="#e8c46a" stroke-width="6" filter="url(#gg)" opacity=".5"/>
+    <path class="gline" d="M10.0 209.5 C13.3 209.4 23.3 209.1 30.0 208.9 C36.7 208.7 43.3 209.1 50.0 208.1 C56.7 207.1 63.3 203.8 70.0 202.7 C76.7 201.6 83.3 201.8 90.0 201.3 C96.7 200.8 103.3 200.2 110.0 199.7 C116.7 199.3 123.3 198.9 130.0 198.6 C136.7 198.3 143.3 198.0 150.0 197.8 C156.7 197.6 163.3 197.5 170.0 197.3 C176.7 197.1 183.3 196.9 190.0 196.7 C196.7 196.6 203.3 196.4 210.0 196.2 C216.7 196.0 223.3 195.7 230.0 195.4 C236.7 195.1 243.3 194.9 250.0 194.6 C256.7 194.3 263.3 193.8 270.0 193.5 C276.7 193.2 283.3 192.9 290.0 192.7 C296.7 192.4 303.3 192.1 310.0 191.9 C316.7 191.6 323.3 191.6 330.0 191.3 C336.7 191.0 343.3 190.5 350.0 190.0 C356.7 189.5 363.3 188.8 370.0 188.3 C376.7 187.8 383.3 187.4 390.0 187.0 C396.7 186.6 403.3 187.4 410.0 185.9 C416.7 184.4 423.3 179.5 430.0 177.8 C436.7 176.1 443.3 176.1 450.0 175.6 C456.7 175.1 463.3 175.4 470.0 174.8 C476.7 174.2 483.3 172.8 490.0 172.1 C496.7 171.4 503.3 171.4 510.0 170.8 C516.7 170.1 523.3 169.3 530.0 168.3 C536.7 167.4 543.3 178.0 550.0 165.1 C556.7 152.2 563.3 113.4 570.0 90.9 C576.7 68.4 586.7 40.2 590.0 30.0" fill="none" stroke="url(#gl)" stroke-width="3.5" stroke-linecap="round"/>
+   </svg>
+   
+   <div class="gfoot"><span>14 Nov</span><span class="up">▲ terus bertambah</span><span>13 Des</span></div></div>
   </div>
  </div>
  <p class="src">Tangkapan layar asli Instagram Insights akun Lunanima, Desember 2026. Data pengikut disamarkan.</p>
@@ -369,35 +417,37 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 <section class="rv">
  <div class="center"><span class="eyebrow">Untuk siapa?</span><h2>Lunanima cocok untuk kamu <em>yang...</em></h2></div>
  <div class="fit">
-  <div class="c"><div class="ic">🎭</div><h3>Mau viral tanpa tampil di kamera</h3><p>Channel tanpa wajah (faceless): wajah kamu nggak perlu muncul, karakter kami yang jadi bintangnya.</p><span class="tag">FACELESS</span></div>
-  <div class="c"><div class="ic">✍️</div><h3>Punya cerita, tapi nggak bisa animasi</h3><p>Nggak perlu belajar aplikasi rumit atau bikin kode. Ide kamu cukup ditulis.</p><span class="tag">TANPA SKILL</span></div>
-  <div class="c"><div class="ic">📺</div><h3>Mau bangun channel seri</h3><p>Horor, misteri, sejarah, komedi, romansa. Tokoh konsisten bikin penonton nungguin part berikutnya.</p><span class="tag">BIKIN NAGIH</span></div>
-  <div class="c"><div class="ic">⏱️</div><h3>Sibuk, tapi mau upload rutin</h3><p>Video dibuat sendiri oleh komputer. Tinggal tidur, bangun videonya sudah jadi.</p><span class="tag">HEMAT WAKTU</span></div>
-  <div class="c"><div class="ic">💼</div><h3>Mau jual jasa video</h3><p>Bikin video cerita untuk UMKM, brand, atau sekolah dengan kualitas yang bikin klien kaget.</p><span class="tag">CUAN</span></div>
-  <div class="c"><div class="ic">🚀</div><h3>Bosan konten asal jadi</h3><p>Hasil sinematik yang beda dari video cepat-jadi di timeline. Penonton langsung sadar bedanya.</p><span class="tag">BEDA KELAS</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></div><h3>Mau viral tanpa tampil di kamera</h3><p>Channel tanpa wajah (faceless): wajah kamu nggak perlu muncul, karakter kami yang jadi bintangnya.</p><span class="tag">FACELESS</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></div><h3>Punya cerita, tapi nggak bisa animasi</h3><p>Nggak perlu belajar aplikasi rumit atau bikin kode. Ide kamu cukup ditulis.</p><span class="tag">TANPA SKILL</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M10 9l4 2-4 2z"/></svg></div><h3>Mau bangun channel seri</h3><p>Horor, misteri, sejarah, komedi, romansa. Tokoh konsisten bikin penonton nungguin part berikutnya.</p><span class="tag">BIKIN NAGIH</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Sibuk, tapi mau upload rutin</h3><p>Video dibuat sendiri oleh komputer. Tinggal tidur, bangun videonya sudah jadi.</p><span class="tag">HEMAT WAKTU</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></div><h3>Mau jual jasa video</h3><p>Bikin video cerita untuk UMKM, brand, atau sekolah dengan kualitas yang bikin klien kaget.</p><span class="tag">CUAN</span></div>
+  <div class="c lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div><h3>Bosan konten asal jadi</h3><p>Hasil sinematik yang beda dari video cepat-jadi di timeline. Penonton langsung sadar bedanya.</p><span class="tag">BEDA KELAS</span></div>
  </div>
 </section>
 
 <section id="contoh" class="rv">
  <div class="center"><span class="eyebrow">Nyalakan suaranya</span><h2>Satu standar. <em>Kualitas sinematik.</em></h2>
  <p class="sub">Bukan puluhan gaya yang setengah jadi. Kami fokus ke satu gaya dan menggarapnya serius.</p></div>
- <div class="gal">
-  <div class="gv"><div class="gframe"><video src="media/b1.mp4" poster="media/b1.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Dikepung di malam hujan</b><small>Seri zombie</small></div></div>
+ <div class="galwrap"><button class="gnav prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="gal" id="gal">
+  <div class="gv"><div class="gframe"><video src="media/b1.mp4" poster="media/b1.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Tiga hari, kota tumbang</b><small>Seri zombie</small></div></div>
   <div class="gv"><div class="gframe"><video src="media/b3.mp4" poster="media/b3.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>London berkabut, 1888</b><small>Misteri sejarah</small></div></div>
   <div class="gv"><div class="gframe"><video src="media/b5.mp4" poster="media/b5.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Isi otak saat mabuk</b><small>Video 569rb tayangan</small></div></div>
-  <div class="gv"><div class="gframe"><video src="media/b2.mp4" poster="media/b2.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Jalan menuju kota terbakar</b><small>Seri zombie</small></div></div>
+  <div class="gv"><div class="gframe"><video src="media/b2.mp4" poster="media/b2.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Tabung retak, pesawat jatuh</b><small>Seri zombie</small></div></div>
   <div class="gv"><div class="gframe"><video src="media/b4.mp4" poster="media/b4.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Kucing kecil vs anjing zombie</b><small>Seri zombie</small></div></div>
   <div class="gv"><div class="gframe"><video src="media/b6.mp4" poster="media/b6.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Nyalakan suara">🔇</button></div><div class="gcap"><b>Kota panik dari udara</b><small>Seri zombie</small></div></div>
  </div>
- <p class="hint">Ketuk 🔇 untuk menyalakan suara</p>
+ <button class="gnav next" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+ <div class="gdots" id="gdots"></div>
+ <p class="hint">Geser atau pakai tombol panah · ketuk 🔇 untuk suara</p>
 </section>
 
 <section class="rv">
  <div class="center"><span class="eyebrow">Kenapa penonton nggak skip</span><h2>Empat hal yang bikin <em>orang berhenti scroll.</em></h2></div>
  <div class="feat">
-  <div class="fcard"><div class="media"><video src="media/f_dunia.mp4" poster="media/f_dunia.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Dunia yang hidup</h3><p>Kota, gang, rumah, hujan, lampu jalan. Detail di setiap sudut, nggak ada latar kosong.</p></div></div>
-  <div class="fcard"><div class="media"><video src="media/f_kamera.mp4" poster="media/f_kamera.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Kamera ikut cerita</h3><p>Terbang dari atas, ikut dari belakang, lihat dari mata tokoh. Kamera selalu menunjuk yang sedang diceritakan.</p></div></div>
-  <div class="fcard"><div class="media"><video src="media/f_gerak.mp4" poster="media/f_gerak.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Gerak yang halus</h3><p>Jalan, lari, naik motor, nggak kaku. Benda dipegang beneran, nggak melayang.</p></div></div>
+  <div class="fcard"><div class="media"><video src="media/f_dunia.mp4" poster="media/f_dunia.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Dunia yang hidup</h3><p>Jalan, toko, rumah, pohon, kendaraan. Kamera naik, kotanya tetap penuh detail.</p></div></div>
+  <div class="fcard"><div class="media"><video src="media/f_kamera.mp4" poster="media/f_kamera.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Kamera ikut cerita</h3><p>Narasi bilang "ini Fajar", kamera langsung terbang dari atas kota ke mobilnya.</p></div></div>
+  <div class="fcard"><div class="media"><video src="media/f_gerak.mp4" poster="media/f_gerak.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Gerak yang halus</h3><p>Naik motor, berhenti di lampu merah, menoleh. Mulus, nggak kaku.</p></div></div>
   <div class="fcard"><div class="media"><video src="media/f_ekspresi.mp4" poster="media/f_ekspresi.jpg" muted loop playsinline preload="none" class="lazyloop"></video></div><div class="tx"><h3>Ekspresi yang kena</h3><p>Kaget, panik, jijik, santai, pas dengan narasi. Wajah tokoh sama dari awal sampai akhir.</p></div></div>
  </div>
 </section>
@@ -405,15 +455,15 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 <section class="rv">
  <div class="center"><span class="eyebrow">Keunggulan Lunanima</span><h2>Yang nggak kamu temukan <em>di tempat lain.</em></h2></div>
  <div class="weap">
-  <div class="w hl"><div class="ic">🌙</div><div><h3>Makin bagus setiap video</h3><p>Setiap animasi yang kami buat jadi bahan latihan. Kesalahan yang ketemu langsung kami perbaiki, dunia dan karakter baru ditambahkan, lalu semuanya masuk ke versi kamu. Gratis, selamanya.</p>
+  <div class="w hl lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg></div><div><h3>Makin bagus setiap video</h3><p>Setiap animasi yang kami buat jadi bahan latihan. Kesalahan yang ketemu langsung kami perbaiki, dunia dan karakter baru ditambahkan, lalu semuanya masuk ke versi kamu. Gratis, selamanya.</p>
    <div class="loop"><span>Video dibuat</span><i>→</i><span>Dicek & diperbaiki</span><i>→</i><span>Bahan makin lengkap</span><i>→</i><span>Video berikutnya lebih bagus</span></div></div></div>
-  <div class="w"><div class="ic">🧱</div><div><h3>Semua bahan sudah jadi</h3><p>Dunia, karakter, barang, kamera, warna. Claude tinggal menyusun, jadi limit kamu awet.</p></div></div>
-  <div class="w"><div class="ic">🧑‍🎨</div><div><h3>Karakter kamu sendiri jadi bintangnya <span class="soon">Segera hadir</span></h3><p>Cukup kirim gambar karaktermu, dia jadi pemeran utama di dunia Lunanima. Channel kamu punya wajah khas yang nggak dimiliki orang lain.</p></div></div>
-  <div class="w"><div class="ic">✨</div><div><h3>Bukan animasi template</h3><p>Setiap tokoh beda: rambut, pakaian, era, dan ekspresinya. Bukan boneka yang sama dipakai semua orang, jadi penonton langsung kenal channel kamu.</p></div></div>
-  <div class="w"><div class="ic">🖼️</div><div><h3>Sampul, judul & hashtag otomatis</h3><p>Sampul yang bikin penasaran langsung jadi gambar pembuka video, plus judul pendek dan hashtag yang lagi ramai. Tinggal upload ke TikTok, Reels, atau Shorts.</p></div></div>
-  <div class="w"><div class="ic">🔍</div><div><h3>Cek kesalahan otomatis</h3><p>Sebelum video dibuat, sistem mengecek benda tembus-tembusan, benda melayang, dan layar hitam.</p></div></div>
-  <div class="w"><div class="ic">✍️</div><div><h3>Naskah otomatis dari 1 ide</h3><p>Ketik satu kalimat, jadi naskah lengkap dengan pembuka 3 detik yang bikin penasaran, alur seru, dan pertanyaan di akhir. Polanya diasah dari video yang benar-benar FYP.</p></div></div>
-  <div class="w"><div class="ic">🎬</div><div><h3>Blender asli, bukan AI</h3><p>Nggak ada wajah meleleh atau tokoh yang berubah tiap adegan. Konsisten, bisa dipakai jadi seri.</p></div></div>
+  <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></div><div><h3>Semua bahan sudah jadi</h3><p>Dunia, karakter, barang, kamera, warna. Claude tinggal menyusun, jadi limit kamu awet.</p></div></div>
+  <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M18 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></div><div><h3>Karakter kamu sendiri jadi bintangnya</h3><p>Cukup kirim gambar karaktermu ke Claude, dia digambar ulang dalam gaya Lunanima dan jadi pemeran utama. Channel kamu punya wajah khas yang nggak dimiliki orang lain.</p></div></div>
+  <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><div><h3>Bukan animasi template</h3><p>Setiap tokoh beda: rambut, pakaian, era, dan ekspresinya. Bukan boneka yang sama dipakai semua orang, jadi penonton langsung kenal channel kamu.</p></div></div>
+  <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div><div><h3>Sampul, judul & hashtag otomatis</h3><p>Sampul yang bikin penasaran langsung jadi gambar pembuka video, plus judul pendek dan hashtag yang lagi ramai. Tinggal upload ke TikTok, Reels, atau Shorts.</p></div></div>
+  <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/></svg></div><div><h3>Cek kesalahan otomatis</h3><p>Sebelum video dibuat, sistem mengecek benda tembus-tembusan, benda melayang, dan layar hitam.</p></div></div>
+  <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></div><div><h3>Naskah otomatis dari 1 ide</h3><p>Ketik satu kalimat, jadi naskah lengkap dengan pembuka 3 detik yang bikin penasaran, alur seru, dan pertanyaan di akhir. Polanya diasah dari video yang benar-benar FYP.</p></div></div>
+  <div class="w lux"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 7l3-4h4l-3 4M10 7l3-4h4l-3 4"/></svg></div><div><h3>Blender asli, bukan AI</h3><p>Nggak ada wajah meleleh atau tokoh yang berubah tiap adegan. Konsisten, bisa dipakai jadi seri.</p></div></div>
  </div>
 </section>
 
@@ -450,9 +500,9 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
   <div><div class="phone" id="demophone"><div class="wait">🌙<br>Video kamu<br>muncul di sini</div><video src="media/c6.mp4" poster="media/c6.jpg" muted playsinline preload="none" loop></video></div><div class="stage" id="demostage">Menunggu ide...</div></div>
  </div>
  <div class="steps" style="margin-top:56px">
-  <div class="step"><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel satu pesan pembuka yang sudah kami siapkan. Cukup sekali.</p></div>
-  <div class="step"><h3>Ketik 1 ide</h3><p>Claude langsung bikinin naskah dengan pembuka 3 detik yang bikin penasaran. Kamu tinggal bikin suaranya (rekam sendiri atau pakai pengisi suara AI).</p></div>
-  <div class="step"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, Claude merakit dan membuat videonya (vertikal, siap HP). Sudah termasuk sampul yang bikin penasaran, judul pendek, dan hashtag yang lagi tren.</p></div>
+  <div class="step lux"><h3>Buka Claude</h3><p>Unggah file Lunanima, lalu tempel satu pesan pembuka yang sudah kami siapkan. Cukup sekali.</p></div>
+  <div class="step lux"><h3>Ketik 1 ide</h3><p>Claude langsung bikinin naskah dengan pembuka 3 detik yang bikin penasaran. Kamu tinggal bikin suaranya (rekam sendiri atau pakai pengisi suara AI).</p></div>
+  <div class="step lux"><h3>Video jadi, siap upload</h3><p>Kirim suaranya, Claude merakit dan membuat videonya (vertikal, siap HP). Sudah termasuk sampul yang bikin penasaran, judul pendek, dan hashtag yang lagi tren.</p></div>
  </div>
 </section>
 
@@ -463,7 +513,7 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
    <li><b>Kamera yang ngikutin cerita</b><span>Kamera otomatis pindah sudut, terbang dari atas, atau melihat dari mata tokoh sesuai isi cerita. Warnanya cantik seperti film.</span></li>
    <li><b>Naskah otomatis dari 1 ide</b><span>Pembuka 3 detik yang bikin penasaran, alur seru, dan pertanyaan di akhir biar komentar ramai.</span></li>
    <li><b>Dunia 3D yang hidup</b><span>Kota, kampung, gang, interior, alam, sampai era sejarah. Detail di setiap sudut.</span></li>
-   <li><b>Karakter ekspresif, bukan template</b><span>Rambut, pakaian, dan era beragam, ekspresi pas dengan narasi, konsisten dari awal sampai akhir. Segera: pakai karakter milikmu sendiri.</span></li>
+   <li><b>Karakter ekspresif, bukan template</b><span>Rambut, pakaian, dan era beragam, ekspresi pas dengan narasi, konsisten dari awal sampai akhir. Bisa juga pakai karakter milikmu sendiri.</span></li>
    <li><b>Sampul yang bikin berhenti scroll</b><span>Sampul yang bikin penasaran otomatis jadi gambar pembuka, lengkap dengan judul pendek dan hashtag yang lagi tren.</span></li>
    <li><b>Kartu "part berikutnya" yang bikin nagih</b><span>Cuplikan di akhir video bikin penonton nungguin lanjutannya dan pencet follow.</span></li>
    <li><b>Cek kesalahan otomatis</b><span>Benda tembus-tembusan, benda melayang, dan layar hitam dicek sebelum video dibuat.</span></li>
@@ -561,6 +611,13 @@ document.querySelectorAll('.gal .snd').forEach(b=>b.addEventListener('click',()=
   document.querySelectorAll('.gal video').forEach(o=>{o.muted=true;const sb=o.parentNode.querySelector('.snd');sb.classList.remove('on');sb.textContent='🔇'});
   if(turnOn){v.muted=false;v.currentTime=0;v.play();b.classList.add('on');b.textContent='🔊'}}));
 document.querySelectorAll('.gv').forEach((c,i)=>c.style.transitionDelay=(i%3*0.1)+'s');
+/* slider galeri: panah, titik, geser */
+(()=>{const g=document.getElementById('gal'),items=[...g.children],dots=document.getElementById('gdots'),pv=document.querySelector('.gnav.prev'),nx=document.querySelector('.gnav.next');
+items.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>g.scrollTo({left:items[i].offsetLeft-g.offsetLeft,behavior:'smooth'});dots.appendChild(d)});
+const step=()=>items[0].getBoundingClientRect().width+20;
+pv.onclick=()=>g.scrollBy({left:-step(),behavior:'smooth'});nx.onclick=()=>g.scrollBy({left:step(),behavior:'smooth'});
+const upd=()=>{const i=Math.round(g.scrollLeft/step());[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=g.scrollLeft<10;nx.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-10};
+g.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();})();
 /* FAQ: satu terbuka, yang lain menutup halus */
 document.querySelectorAll('#faq .q').forEach(q=>q.querySelector('button').addEventListener('click',()=>{
   const open=q.classList.contains('open');
@@ -580,6 +637,12 @@ const run=()=>{reset();let t=300;
  T(()=>{ph.classList.add('done');v.play().catch(()=>{});st.textContent='✨ Video jadi, tinggal upload'},t);t+=8000;
  T(()=>{if(running)run()},t);};
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!running){running=true;run()}else if(!e.isIntersecting&&running){running=false;reset()}},{threshold:.35}).observe(d);})();
+/* kartu: sorotan ikut kursor + miring halus */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.querySelectorAll('.lux').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+  c.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-4}deg) rotateY(${(x/r.width-.5)*4}deg) translateY(-4px)`;});
+  c.addEventListener('mouseleave',()=>{c.style.transform=''});});}
 /* tombol beli melayang di HP setelah lewat hero */
 const sb=document.getElementById('sbar'),hero=document.querySelector('.hero'),cl=document.querySelector('.closing');
 let heroGone=false,closeVis=false;const upd=()=>sb.classList.toggle('show',heroGone&&!closeVis);
