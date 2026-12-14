@@ -580,6 +580,8 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
 .s3wide{max-width:760px;margin:18px auto 0;padding:14px 18px;gap:18px}
 .s3wide .fan{flex:0 0 auto}
 @media(max-width:720px){.s3wide{margin-top:14px}}
+.msg.u .caret{display:inline-block;width:2px;height:1em;background:#3a2a05;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
 </style>
 </head>
 <body>
@@ -748,7 +750,9 @@ footer{text-align:center;color:#7f88b0;font-size:13px;padding:60px 0 110px}
   <div class="win"><div class="bar0"><i></i><i></i><i></i><b>Claude + Lunanima</b></div>
    <div class="feed">
     <div class="msg u" data-s="0"><span class="who">Kamu</span>Aku punya ide video nih 💡</div>
-    <div class="msg c" data-s="1"><span class="who"><i>✳</i>Claude</span><span class="lbl">1 · KETIK IDENYA</span><div class="tbox"><span class="typed"></span><i class="caret"></i></div><ul class="chk"><li>Naskah dengan pembuka 3 detik yang bikin penasaran</li><li>Suara narasi + subtitle per kata</li><li>Dunia, karakter & kamera dipilih otomatis</li><li>Jadi video MP4 HD, siap upload</li></ul></div>
+    <div class="msg c" data-s="1"><span class="who"><i>✳</i>Claude</span>Siap! Ketik idenya 👇</div>
+    <div class="msg u" data-s="1b"><span class="who">Kamu</span><span class="typed"></span><i class="caret"></i></div>
+    <div class="msg c" data-s="1c"><span class="who"><i>✳</i>Claude</span><span class="lbl">1 · NASKAH JADI</span><ul class="chk"><li>Naskah dengan pembuka 3 detik yang bikin penasaran</li><li>Suara narasi + subtitle per kata</li><li>Dunia, karakter & kamera dipilih otomatis</li><li>Jadi video MP4 HD, siap upload</li></ul></div>
     <div class="msg c" data-s="2"><span class="who"><i>✳</i>Claude</span><span class="lbl">2 · MERAKIT DUNIA & KARAKTER</span><div class="thumbs"><video data-src="media/t6.mp4" poster="media/t6.jpg" muted loop playsinline preload="none"></video><video data-src="media/t4.mp4" poster="media/t4.jpg" muted loop playsinline preload="none"></video><video data-src="media/t13.mp4" poster="media/t13.jpg" muted loop playsinline preload="none"></video><video data-src="media/t9.mp4" poster="media/t9.jpg" muted loop playsinline preload="none"></video></div></div>
     <div class="msg c" data-s="3"><span class="who"><i>✳</i>Claude</span><span class="lbl">3 · CEK OTOMATIS</span><div class="qa"><div>Nggak ada yang tembus-tembusan</div><div>Nggak ada benda melayang</div><div>Nggak ada layar hitam</div></div></div>
     <div class="msg c" data-s="4"><span class="who"><i>✳</i>Claude</span><span class="lbl">4 · BIKIN VIDEO</span>Membuat video HD...<div class="prog"><i></i></div></div>
@@ -878,10 +882,12 @@ const M=[...d.querySelectorAll('.msg')];let running=false,timers=[];const T=(f,m
 const reset=()=>{timers.forEach(clearTimeout);timers=[];M.forEach(m=>m.classList.remove('show'));d.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));d.querySelector('.prog i').style.width='0';ph.classList.remove('done');v.pause();v.currentTime=0;st.textContent='Menunggu ide...'};
 const run=()=>{reset();let t=300;
  T(()=>{M[0].classList.add('show');st.textContent='Ide masuk'},t);t+=900;
- T(()=>{M[1].classList.add('show');st.textContent='Mengetik ide'},t);{const ty=M[1].querySelector('.typed'),txt='Kenapa orang bisa mabuk naik mobil?';T(()=>{ty.textContent=''},t);[...txt].forEach((ch,i)=>T(()=>{ty.textContent+=ch},t+300+i*38));t+=300+txt.length*38+200;T(()=>{st.textContent='Menyusun naskah & adegan'},t);M[1].querySelectorAll('.chk li').forEach((e,i)=>T(()=>e.classList.add('on'),t+i*320));t+=4*320+500;}
- T(()=>{M[2].classList.add('show');st.textContent='Merakit dunia'},t);M[2].querySelectorAll('.thumbs video').forEach((e,i)=>T(()=>{e.classList.add('on');e.play().catch(()=>{})},t+300+i*280));t+=2000;
- T(()=>{M[3].classList.add('show');st.textContent='Cek otomatis'},t);M[3].querySelectorAll('.qa div').forEach((e,i)=>T(()=>e.classList.add('on'),t+300+i*380));t+=1800;
- T(()=>{M[4].classList.add('show');st.textContent='Membuat video';d.querySelector('.prog i').style.width='100%'},t);t+=2600;
+ T(()=>{M[1].classList.add('show');st.textContent='Claude minta idenya'},t);t+=1000;
+ T(()=>{M[2].classList.add('show');st.textContent='Kamu mengetik ide'},t);{const ty=M[2].querySelector('.typed'),txt='Kenapa orang bisa mabuk naik mobil?';T(()=>{ty.textContent=''},t);[...txt].forEach((ch,i)=>T(()=>{ty.textContent+=ch},t+300+i*38));t+=300+txt.length*38+400;}
+ T(()=>{M[3].classList.add('show');st.textContent='Menyusun naskah & adegan'},t);M[3].querySelectorAll('.chk li').forEach((e,i)=>T(()=>e.classList.add('on'),t+300+i*320));t+=300+4*320+500;
+ T(()=>{M[4].classList.add('show');st.textContent='Merakit dunia'},t);M[4].querySelectorAll('.thumbs video').forEach((e,i)=>T(()=>{e.classList.add('on');e.play().catch(()=>{})},t+300+i*280));t+=2000;
+ T(()=>{M[5].classList.add('show');st.textContent='Cek otomatis'},t);M[5].querySelectorAll('.qa div').forEach((e,i)=>T(()=>e.classList.add('on'),t+300+i*380));t+=1800;
+ T(()=>{M[6].classList.add('show');st.textContent='Membuat video';d.querySelector('.prog i').style.width='100%'},t);t+=2600;
  T(()=>{ph.classList.add('done');v.currentTime=0;v.play().catch(()=>{});st.textContent='✨ Video jadi, tinggal upload'},t);t+=8000;
  T(()=>{if(running)run()},t);};
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!running){running=true;run()}else if(!e.isIntersecting&&running){running=false;reset()}},{threshold:.35}).observe(d);})();
