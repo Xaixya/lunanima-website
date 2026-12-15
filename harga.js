@@ -22,5 +22,7 @@ var EBOOK = {
 
 /* Link kontak (kartu menu di halaman utama) */
 var KONTAK = {
-  TELEGRAM: "#"   /* tempel link Telegram di sini, contoh "https://t.me/namakamu" */
+  TELEGRAM: "https://t.me/Lunanima_ID",          /* admin (aktivasi & tanya) */
+  CHANNEL:  "https://t.me/lunanima_id_official", /* channel update */
+  GRUP:     "https://t.me/lunanima_support"      /* grup support */
 };
