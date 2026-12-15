@@ -12,7 +12,7 @@ var PAKET = {
   PROMO_SAMPAI: "2027-01-01T00:00:00+07:00"
 };
 
-/* Ebook (lunanima.my.id/ebook) */
+/* Ebook (lunanima.my.id/rahasia-fyp) */
 var EBOOK = {
   LINK_BELI:    "https://lynk.id/lunamina/v2x3ldkd62xm",
   HARGA:        9000,
