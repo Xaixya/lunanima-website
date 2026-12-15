@@ -19,3 +19,8 @@ var EBOOK = {
   HARGA_CORET:  25000,
   PROMO_SAMPAI: "2027-01-01T00:00:00+07:00"
 };
+
+/* Link kontak (kartu menu di halaman utama) */
+var KONTAK = {
+  TELEGRAM: "#"   /* tempel link Telegram di sini, contoh "https://t.me/namakamu" */
+};
