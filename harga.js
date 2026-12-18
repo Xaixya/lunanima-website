@@ -7,8 +7,8 @@
 /* Paket animasi (halaman utama lunanima.my.id) */
 var PAKET = {
   LINK_BELI:    "https://lynk.id/lunamina/xjx6wz1ldm95",
-  HARGA:        99000,
-  HARGA_CORET:  299000,
+  HARGA:        19000,
+  HARGA_CORET:  99000,
   PROMO_SAMPAI: "2027-01-01T00:00:00+07:00"
 };
 
