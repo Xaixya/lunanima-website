@@ -29,6 +29,7 @@ var KONTAK = {
 
 /* Kamus Bahasa Manusia */
 var KAMUS = {
+  LINK_BELI:    "",   /* kosong = tampil "Segera" di halaman utama */
   HARGA:        5000,
   HARGA_CORET:  15000,
   PROMO_SAMPAI: ""   /* kosong = promo terus */
@@ -36,6 +37,7 @@ var KAMUS = {
 
 /* 12 Prompt Copas Buat Seller */
 var SELLER = {
+  LINK_BELI:    "",   /* kosong = tampil "Segera" di halaman utama */
   HARGA:        5000,
   HARGA_CORET:  0,   /* 0 = tanpa harga coret */
   PROMO_SAMPAI: ""
