@@ -26,3 +26,23 @@ var KONTAK = {
   CHANNEL:  "https://t.me/lunanima_id_official", /* channel update */
   GRUP:     "https://t.me/lunanima_support"      /* grup support */
 };
+
+/* Kamus Bahasa Manusia */
+var KAMUS = {
+  HARGA:        5000,
+  HARGA_CORET:  15000,
+  PROMO_SAMPAI: ""   /* kosong = promo terus */
+};
+
+/* 12 Prompt Copas Buat Seller */
+var SELLER = {
+  HARGA:        5000,
+  HARGA_CORET:  0,   /* 0 = tanpa harga coret */
+  PROMO_SAMPAI: ""
+};
+
+/* Bayar QRIS di situs sendiri (halaman /beli/). Kosong = halaman masih ditutup */
+var BAYAR = {
+  URL:  "https://script.google.com/macros/s/AKfycbwDr65h9gSz-_DMbbcBuaYAcSewV2uIBF9gIkQF6G7H-viEI9-7cR51u24kHfauQHFX/exec",
+  QRIS: ""
+};
