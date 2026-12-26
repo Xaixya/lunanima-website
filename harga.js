@@ -6,15 +6,15 @@
 
 /* Paket animasi (halaman utama lunanima.my.id) */
 var PAKET = {
-  LINK_BELI:    "https://lynk.id/lunamina/xjx6wz1ldm95",
-  HARGA:        19000,
+  LINK_BELI:    "https://lynk.id/futureai/l3xn2797le97",
+  HARGA:        29000,
   HARGA_CORET:  99000,
   PROMO_SAMPAI: "2027-01-01T00:00:00+07:00"
 };
 
 /* Ebook (lunanima.my.id/rahasia-fyp) */
 var EBOOK = {
-  LINK_BELI:    "https://lynk.id/lunamina/v2x3ldkd62xm",
+  LINK_BELI:    "https://lynk.id/futureai/e6lw538den66",
   HARGA:        9000,
   HARGA_CORET:  25000,
   PROMO_SAMPAI: "2027-01-01T00:00:00+07:00"
@@ -29,7 +29,7 @@ var KONTAK = {
 
 /* Kamus Bahasa Manusia */
 var KAMUS = {
-  LINK_BELI:    "",   /* kosong = tampil "Segera" di halaman utama */
+  LINK_BELI:    "https://lynk.id/futureai/lzx7920eo4kl",
   HARGA:        5000,
   HARGA_CORET:  15000,
   PROMO_SAMPAI: ""   /* kosong = promo terus */
@@ -37,7 +37,7 @@ var KAMUS = {
 
 /* 12 Prompt Copas Buat Seller */
 var SELLER = {
-  LINK_BELI:    "",   /* kosong = tampil "Segera" di halaman utama */
+  LINK_BELI:    "https://lynk.id/futureai/ey4g5l8jr33o",
   HARGA:        5000,
   HARGA_CORET:  0,   /* 0 = tanpa harga coret */
   PROMO_SAMPAI: ""
